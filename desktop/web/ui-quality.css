@@ -1,0 +1,48 @@
+/* Cross-platform interaction baseline; presentation keeps its existing owners. */
+:root { --ui-focus:var(--control-focus,#d1d8e6); }
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible {
+  outline:2px solid var(--ui-focus);
+  outline-offset:3px;
+}
+button:disabled {cursor:default}
+dialog.modal-backdrop {
+  width:100%;max-width:none;height:100%;max-height:none;
+  margin:0;padding:0;border:0;color:inherit;box-sizing:border-box;
+}
+dialog.modal-backdrop::backdrop {background:transparent}
+dialog.modal-backdrop:not([open]) {display:none}
+.result-tabs [role=tab] {white-space:nowrap}
+.result-body[role=tabpanel]:focus-visible {outline-offset:-3px}
+.page-shell,.input-panel,.result-body,.modal {scroll-padding-block:20px}
+.form-error {color:var(--ui-error,#ffced9);font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.form-error:empty {display:none}
+.skip-content {position:fixed;top:8px;left:16px;z-index:100;padding:12px 18px;
+  background:var(--control-bg,#101727);color:var(--ink,#eee);border:2px solid var(--ui-focus);
+  border-radius:8px;transform:translateY(-180%)}
+.skip-content:focus {transform:none}
+@media (min-width:901px) {
+  .input-panel label,.settings-grid label,.modal label {font-size:13px;line-height:1.7}
+  .input-panel input,.input-panel textarea,.select-trigger,.settings-grid input,.modal input,.modal textarea {font-size:14px}
+  .page-shell .subtle,.input-panel .subtle,.settings-grid p,.modal p {font-size:13px;line-height:1.85}
+  .module-option p {font-size:13px;line-height:1.85}
+  .module-option small,.record-row small {font-size:11px;line-height:1.7}
+  #nav button,.muted-button,.back-link,#reset-camera,#explore,.music-dock button {min-height:32px;min-width:32px}
+  .record-row {grid-template-columns:100px minmax(0,1fr) 150px 55px}
+  .record-row h3 {overflow-wrap:anywhere;line-height:1.7}
+  .check {min-height:32px}
+}
+@media (max-width:900px) {
+  :root[data-mobile-theme] {--ui-focus:var(--m-accent);--ui-error:#a2304d}
+  :root[data-mobile-theme=dark] {--ui-error:#ffb7cc}
+  dialog.modal-backdrop {padding:calc(8px + var(--safe-top)) 8px calc(8px + var(--safe-bottom))}
+  .module-option p,.mobile-feature-grid span {font-size:14px;line-height:1.7}
+  label.check {min-height:48px;gap:12px}
+  button:not(:disabled):active {opacity:.78}
+  .mobile-feature-grid>button:active,.module-option:active {background:var(--m-active)}
+  #record-count {font-variant-numeric:tabular-nums}
+  #toast.error {background:var(--m-surface);color:var(--ui-error);border-color:var(--ui-error)}
+  .record-row h3 {overflow-wrap:anywhere;line-height:1.7}
+}
+@media (prefers-reduced-motion:reduce) {
+  .skip-content {transition:none}
+}

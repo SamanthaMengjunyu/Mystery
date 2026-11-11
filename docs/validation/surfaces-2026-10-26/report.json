@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "desktop: six destinations and ten forms have no nested decorative outlines or horizontal overflow",
+    "desktop: settings sections and filled controls fit narrow/landscape viewports, focus remains visible, final section is fully reachable",
+    "desktop: borderless birthday dialog retains complete reachable actions",
+    "mobile: six destinations and ten forms have no nested decorative outlines or horizontal overflow",
+    "mobile: settings sections and filled controls fit narrow/landscape viewports, focus remains visible, final section is fully reachable",
+    "mobile: borderless birthday dialog retains complete reachable actions"
+  ],
+  "screens": [
+    "docs/validation/surfaces-2026-10-26/desktop-settings-silver-top.png",
+    "docs/validation/surfaces-2026-10-26/desktop-settings-silver-bottom.png",
+    "docs/validation/surfaces-2026-10-26/desktop-birthday-editor.png",
+    "docs/validation/surfaces-2026-10-26/desktop-charts.png",
+    "docs/validation/surfaces-2026-10-26/mobile-settings-light-top.png",
+    "docs/validation/surfaces-2026-10-26/mobile-settings-light-bottom.png",
+    "docs/validation/surfaces-2026-10-26/mobile-settings-dark-top.png",
+    "docs/validation/surfaces-2026-10-26/mobile-settings-dark-bottom.png",
+    "docs/validation/surfaces-2026-10-26/mobile-birthday-editor.png",
+    "docs/validation/surfaces-2026-10-26/mobile-charts.png"
+  ],
+  "errors": [],
+  "nativeDeviceTest": false,
+  "ok": true
+}

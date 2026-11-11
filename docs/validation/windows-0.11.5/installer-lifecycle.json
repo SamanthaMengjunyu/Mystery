@@ -1,0 +1,12 @@
+{
+  "version": "0.11.5",
+  "ok": true,
+  "setup": "Mystery-0.11.5-setup.exe",
+  "setup_sha256": "d63f6a7bcf942a33ee9c5aabfec733ba1befff6b5ad0b337ea8452cd786b68e9",
+  "installed_exe_sha256": "e20a9e63d58676a4fea88977c1f2afd4d7ff768d20649729ed10f47e7cd130e9",
+  "install_and_registered_version": true,
+  "installed_exe_algorithms": true,
+  "reinstall_preserves_records": true,
+  "uninstall_preserves_records": true,
+  "verification_registration_cleaned": true
+}

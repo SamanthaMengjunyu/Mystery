@@ -1,87 +1,76 @@
 <p align="center">
-  <img src="docs/assets/mystery-cover-art.png" alt="Mystery nebula cover" width="100%">
+  <img src="docs/assets/mystery-cover-art.png" alt="Mystery — a nebula, delicate orbits and a little light" width="100%">
 </p>
 
 <h1 align="center">Mystery</h1>
+<p align="center">A little space for wonder.</p>
+<p align="center">Natal charts · Cards · A birthday atlas · Music and focus</p>
+<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/SamanthaMengjunyu">Made by SaSa</a></p>
 
-<p align="center">Read charts, draw cards, and remember your friends' birthdays.</p>
-<p align="center">Charts · Divination · People · Music</p>
+---
 
-<p align="center">
-  <a href="https://github.com/SamanthaMengjunyu/Mystery/releases/latest"><img src="docs/assets/badges/version.svg" alt="Version 0.11.1"></a>
-  <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="License: AGPL-3.0-only"></a>
-  <a href="#download"><img src="docs/assets/badges/windows.svg" alt="Windows 10 / 11"></a>
-  <a href="#download"><img src="docs/assets/badges/macos.svg" alt="macOS arm64"></a>
-  <a href="#privacy"><img src="docs/assets/badges/privacy.svg" alt="Data: stored locally"></a>
-  <a href="#ai"><img src="docs/assets/badges/ai.svg" alt="AI: bring your own key"></a>
-</p>
+The independent Android version is **1.0.0**. Its release attachments remain in the handoff; see [Android release details](docs/ANDROID_RELEASE.md).
 
-<p align="center"><a href="README.md">中文</a> · <a href="#why-i-made-it">Why I made it</a> · <a href="#four-parts">Features</a> · <a href="#download">Download</a></p>
+Mystery is my personal desktop project: a small, explorable universe for charts, cards, people and quiet moments. Open a natal chart, shuffle and cut a deck, turn a page in the Book of Answers, or leave a friend's birthday on an offline globe.
 
-**Your records stay on your computer.** Birthdays, notes about friends and saved readings are stored locally, with no cloud sync. Relevant content is sent to your configured LLM provider only when you request an AI interpretation or follow-up. See [privacy details](#privacy).
+Calculations run locally. AI interpretation is optional. The current feature version is **12.0**, and the application interface is in Chinese. See the [immersive desktop update](docs/IMMERSIVE_DESKTOP_2026-11-09.md) and [desktop and mobile UI/UX review](docs/UI_UX_AUDIT_2026-10-26.md).
 
-## Why I made it
+## Why make it?
 
-I've been interested in astrology and divination for a while, and I like trying them with friends. Mystery started as a tool I wanted to use myself and share with them.
+I'll admit it: I have a bit of a mystical streak. Astrology and divination are hobbies of mine.
 
-With AI, I thought I could try giving it the cards or a chart and talking through the question that brought me there. Bring your own API key from a compatible provider, enter it in Settings, and you can ask for interpretations and follow up. Charts, card draws and the other local features also work without AI.
+Quite a few apps charge for charts and interpretations, so I decided to make an all-in-one little toy of my own, something my friends and I could enjoy together.
 
-Sometimes I'm curious about how different traditions describe the same person. Sometimes something is bothering me and I just want a way to start talking about it. That's what I hope this app can do for my friends and me. I take the readings as something to think about; I still make my own decisions.
+It makes charts locally, keeps track of friends' birthdays, lets us draw cards or open the Book of Answers, and doubles as a music player when it's time to focus.
 
-Along the way, I added birthdays, a map and a music player. The app now has four parts. The interface is currently in Chinese.
+That's how Mystery came about: a hobby and a few everyday needs, gathered into the same little nebula.
 
-## Four parts
+## A look inside
 
-The app opens on a nebula. You can move around the scene or use the top navigation to open a feature. Motion and graphics quality are adjustable in Settings.
+### Explore the nebula
 
-![Mystery home](docs/assets/mystery-home-silver.jpg)
+Rotate the scene and unfold its orbits to find a feature, or use the navigation above. Motion and quality settings are available.
 
-### Charts
+![The nebula home with subtle translucent silver navigation](docs/assets/mystery-home-silver.jpg)
 
-I wanted to see what different systems would say about the same birth information. Mystery includes Four Pillars, Western astrology, Zi Wei Dou Shu and Jyotish. You can compare them or ask AI about a particular part of a reading.
+### Read a chart at your own pace
 
-Select planets, palaces or pillars for details. Calculation rules and raw results are available too.
+Four Pillars, Western astrology, Zi Wei Dou Shu and Jyotish each have their own visual structure. Select a planet, palace or pillar to explore its details. Calculation rules and raw results remain available alongside the presentation.
 
-![Western natal chart](docs/assets/mystery-natal-silver.jpg)
+![A Western natal chart with planetary aspects and the Sun, Moon and Ascendant](docs/assets/mystery-natal-silver.jpg)
 
-### Divination
+### Start with the ritual
 
-For questions you haven't made up your mind about, from something that's been worrying you to what to eat tonight.
+Shuffle, cut and draw Tarot or Lenormand cards. Toss coins through six steps for Liu Yao, unfold a Plum Blossom reading, or turn a page in the Book of Answers.
 
-There are Tarot, Lenormand, Liu Yao, Plum Blossom and the Book of Answers. You can shuffle, cut and draw cards, or toss coins one round at a time. I wanted to keep the hands-on part; it's fun to do with friends. Read the result yourself, or ask AI to interpret it and talk about why you asked.
+![The three-dimensional Tarot table and its candlelit ring of cards](docs/assets/mystery-tarot-silver.jpg)
 
-![Tarot table](docs/assets/mystery-tarot-silver.jpg)
+### Keep people on the map
 
-### People
+Save birthplaces and current cities on an offline globe, choose a color for each person and keep a few notes. Birthday reminders use the friend's local time zone while the application is open.
 
-This part is for keeping track of family and friends. When people live in different cities, it's nice to open a globe and see where everyone is.
+![The offline birthday atlas with silver-glass controls](docs/assets/mystery-atlas-silver.jpg)
 
-Save birthplaces, current cities and birthdays, choose a color for each person, and add notes. They might be things you want to tell them or something to bring up next time you meet. While the app is open, birthday reminders use each friend's local time zone.
+Local music folders and direct audio links can accompany a rotating nebula or globe in focus mode. Saved readings and personal records stay on your device.
 
-These records stay on your computer. The map and city search work offline.
+<sub>These are actual screenshots of the current source build. People, dates and questions are fictional demonstration data. The cover is an AI-generated brand illustration.</sub>
 
-![Friends on the birthday globe](docs/assets/mystery-atlas-silver.jpg)
+## Features
 
-### Music
+| Area | Included |
+| --- | --- |
+| Natal charts | Four Pillars, Western astrology, Zi Wei Dou Shu, Jyotish |
+| Questions | Liu Yao, Plum Blossom, Tarot, Lenormand, Book of Answers |
+| People and places | Multiple birthday profiles, offline city search, map notes, time-zone-aware reminders |
+| Quiet moments | Local music, direct audio links, nebula and globe focus modes |
+| Saved records | Local history, import/export, replay for supported readings |
+| Further exploration | Optional AI interpretation and follow-ups, true solar time, independent Python APIs |
 
-Sometimes I don't want a reading. I just want to put on some music and get on with something.
+## Run it
 
-Choose a local music folder and let the nebula or globe turn in the background. Direct audio links and a focus mode are also available.
+**Windows:** use `Mystery-12.0-setup.exe`. The installer bundles Python, Node.js and offline assets. It requires Windows 10/11 x64, [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) and a WebGL 2 capable graphics driver. See [the desktop guide](DESKTOP.md).
 
-<sub>The screenshots use fictional people, birthdays and questions. The cover is an AI-generated illustration.</sub>
-
-<a id="download"></a>
-
-## Download
-
-> The latest version and all past releases live on the [Releases page](https://github.com/SamanthaMengjunyu/Mystery/releases/latest). Pick the installer for your system:
-
-| Your system | Download | Notes |
-| --- | --- | --- |
-| 💻 Windows 10/11 x64 | [Mystery-0.11.1-setup.exe](https://github.com/SamanthaMengjunyu/Mystery/releases/download/v0.11.1/Mystery-0.11.1-setup.exe) | Double-click to install; Python, Node and offline assets bundled. Requires [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) and a WebGL 2 capable graphics driver |
-| 🍎 Mac (Apple silicon) | [Mystery-0.11.1-macos-arm64.pkg](https://github.com/SamanthaMengjunyu/Mystery/releases/download/v0.11.1/Mystery-0.11.1-macos-arm64.pkg) | Double-click to install into /Applications; Python, Node and offline data bundled. Intel Macs not yet verified |
-
-Other attachments — the matching source zips for both platforms, license bundles and the `SHA256SUMS.txt` checksum file — are on the [release page](https://github.com/SamanthaMengjunyu/Mystery/releases/latest) if you need them. Verification steps are in the release notes.
+**macOS:** source adaptations and build scripts are provided. Native packages, interaction testing, signing and notarization still need to be completed on a Mac. See [the macOS handoff](docs/MACOS_BUILD.md).
 
 ### From source
 
@@ -107,37 +96,30 @@ macOS:
 
 For the algorithms alone, use `python -m pip install .` and consult [the API guide](docs/ALGORITHMS.md).
 
-<sub>The installers are not code-signed (the Mac build is ad-hoc signed). A security prompt on first launch is expected.</sub>
+## Local data and optional AI
 
-<a id="privacy"></a>
-<a id="ai"></a>
+Charts, card draws, the offline map and the birthday book work locally without an account. Birthdays, history, preferences and music directories are stored on your device. API keys are not written to application preferences.
 
-## Local records and optional AI
+When you request AI interpretation, relevant questions, chart information and conversations are sent to your configured provider. Device location requires consent, and network audio connects to the supplied address. See [privacy details](docs/PRIVACY.md).
 
-Charts, card draws, city search and birthday records are processed locally without an account. Birth information, current cities, notes, saved readings and preferences stay on your computer. The app has no background account sync or cloud database.
-
-AI is optional. When you request an interpretation or follow-up, the relevant questions, chart information and conversation are sent to your configured LLM provider. That provider determines how it handles the data. API keys are not written to application preferences.
-
-Two other optional features can use the network: system location, with your consent, and audio links you choose to play. You can disable location and use only local music. See [privacy details and storage locations](docs/PRIVACY.md).
-
-## Development and contributing
+## For curious developers
 
 Mystery uses Three.js, pywebview, Python and SQLite. The core calculation modules can be used independently of the desktop interface.
 
 - [API and calculation rules](docs/ALGORITHMS.md)
 - [Build and release guide](docs/RELEASING.md)
-- [Validation scope](docs/VALIDATION_0.11.1.md): 128 Python offline tests and nine frontend check scripts
+- [Validation scope](docs/VALIDATION_0.11.2.md): 134 Python offline tests and the per-throw / interactive shuffle validation scope
 - [Contributing](CONTRIBUTING.md)
 - [Third-party sources and notices](THIRD_PARTY_NOTICES.md)
 
 Run Python checks with `python scripts/check_desktop.py`. Frontend checks are in `scripts/check_*.mjs`.
 
-Original project code and documentation are licensed under [AGPL-3.0-only](LICENSE), copyright SaSa (SamanthaMengjunyu). Third-party components retain their own licenses; see [COPYRIGHT](COPYRIGHT) and [third-party notices](THIRD_PARTY_NOTICES.md). For future releases, see the [GitHub publishing guide](docs/GITHUB_PUBLISH.md).
+Original project code and documentation are licensed under [AGPL-3.0-only](LICENSE), copyright SaSa (SamanthaMengjunyu). Third-party components retain their own licenses; see [COPYRIGHT](COPYRIGHT) and [third-party notices](THIRD_PARTY_NOTICES.md). For publishing from the Mac handoff, see the [GitHub publishing guide](docs/GITHUB_PUBLISH.md).
 
-## About me
+## About the maker
 
-I'm **SaSa**. I work on AI products and build things I want to use in my spare time. I currently work on multimodal AI projects for the entertainment industry at [趣丸千音 (AllVoiceLab)](https://www.allvoicelab.cn/) — feel free to visit [our team site](https://www.allvoicelab.cn/). An open-source project of my own is also coming soon — stay tuned ✨
+Hi, I'm **SaSa**. I work on AI products and make small experiments out of curiosity. Mystery is one of them.
 
-If something doesn't work, or you have an idea for something fun to add, feel free to open an issue. Please replace personal birthdays or conversations with fictional examples before sharing them.
+If it resonates with you, sharing it, leaving feedback or giving the project a Star helps other people find it. For issues, please use fictional inputs or a minimal example you can share publicly.
 
-[GitHub](https://github.com/SamanthaMengjunyu) · [My interactive desk](https://samanthamengjunyu.github.io/Samantha-creative.github.io/) · [趣丸千音 AllVoiceLab](https://www.allvoicelab.cn/)
+[GitHub](https://github.com/SamanthaMengjunyu) · [My interactive desk](https://samanthamengjunyu.github.io/Samantha-creative.github.io/)

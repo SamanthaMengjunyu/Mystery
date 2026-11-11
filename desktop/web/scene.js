@@ -182,7 +182,8 @@ export function createUniverse(onSelect, onExplore) {
     if(mode==='home'&&Math.abs(progress-lastProgress)>.002){lastProgress=progress;onExplore({progress});document.body.dataset.exploreProgress=progress.toFixed(3);}
     const occupied=[];
     if(mode==='home')for(const selector of [...(progress<=.7?['#scroll-invitation']:[]),...(progress<=.26?['.home-heading']:[])]){
-      const r=document.querySelector(selector).getBoundingClientRect();occupied.push({left:r.left-10,right:r.right+10,top:r.top-8,bottom:r.bottom+8});
+      const element=document.querySelector(selector);if(getComputedStyle(element).visibility==='hidden')continue;
+      const r=element.getBoundingClientRect();occupied.push({left:r.left-10,right:r.right+10,top:r.top-8,bottom:r.bottom+8});
     }
     const projected=entryNodes.map(node=>{
       v.copy(node.p);cloud.localToWorld(v);

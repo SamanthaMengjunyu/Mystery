@@ -17,11 +17,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--settings', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--provider', default='siliconflow')
+    parser.add_argument('--smoke-only', action='store_true')
     args = parser.parse_args()
-    provider = json.loads(args.settings.read_text(encoding='utf-8'))['providers']['siliconflow']
+    provider = json.loads(args.settings.read_text(encoding='utf-8'))['providers'][args.provider]
     config = {k: provider[k] for k in ('api_base', 'api_key')}
     config.update(model=provider['models']['full'], lite_model=provider['models']['lite'])
-    report = {'provider': 'SiliconFlow', 'model': config['model'], 'lite_model': config['lite_model'], 'checks': {}}
+    report = {'provider': args.provider, 'model': config['model'], 'lite_model': config['lite_model'], 'checks': {}}
 
     def save(name, result):
         report['checks'][name] = result
@@ -43,6 +45,19 @@ def main():
             save('ping_' + kind, {'ok': bool(reply), 'characters': len(reply)})
         except Exception as error:
             save('ping_' + kind, {'ok': False, 'error': safe_error(error)})
+        try:
+            from mystery.llm.client import _stream_openai
+            usage = {}
+            reply = ''.join(_stream_openai(config['api_base'], config['api_key'], config[kind],
+                            [{'role': 'user', 'content': '只回复：可用'}], 60, usage))
+            save('stream_' + kind, {'ok': bool(reply.strip()), 'characters': len(reply), 'usage': usage})
+        except Exception as error:
+            save('stream_' + kind, {'ok': False, 'error': safe_error(error)})
+
+    if args.smoke_only:
+        report['ok'] = all(item['ok'] for item in report['checks'].values())
+        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+        return 0 if report['ok'] else 1
 
     def check(module):
         with tempfile.TemporaryDirectory(prefix='mystery-llm-') as folder:

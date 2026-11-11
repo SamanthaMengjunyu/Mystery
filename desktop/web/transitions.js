@@ -21,7 +21,7 @@ export function createTransitions(canvas) {
     ctx.beginPath();for(let i=0;i<6;i++){const a=(i*60-30)*Math.PI/180,x=cell.x+Math.cos(a)*cell.r,y=cell.y+Math.sin(a)*cell.r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();
   }
   return {
-    run(swap,{reduced=false,returning=false}={}){
+    run(swap,{reduced=false,returning=false,durationMs=880,swapDelay=110}={}){
       cancelAnimationFrame(animation);clearTimeout(pending);clear();const ticket=++sequence;
       if(reduced||!ctx){swap();return;}
       const focus=document.activeElement?.getBoundingClientRect();
@@ -29,8 +29,8 @@ export function createTransitions(canvas) {
       const reach=Math.max(...[[0,0],[width,0],[0,height],[width,height]].map(([x,y])=>Math.hypot(x-start.x,y-start.y)));
       canvas.classList.add('active');document.body.classList.add('route-leaving');document.body.dataset.transitionState='running';
       document.body.dataset.transitionOrigin=`${Math.round(start.x)},${Math.round(start.y)}`;
-      pending=setTimeout(()=>{if(ticket!==sequence)return;swap();document.body.classList.remove('route-leaving');},110);
-      const begin=performance.now(),duration=880;
+      pending=setTimeout(()=>{if(ticket!==sequence)return;swap();document.body.classList.remove('route-leaving');},swapDelay);
+      const begin=performance.now(),duration=durationMs;
       function draw(now){
         if(ticket!==sequence)return;
         const progress=Math.min(1,(now-begin)/duration),wave=progress*1.32;

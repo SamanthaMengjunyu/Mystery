@@ -1,0 +1,122 @@
+/* Content is grouped by tone and space. Outlines belong to interaction states. */
+:root {
+  --surface-well:#ffffff09;
+  --surface-input:#00000026;
+  --surface-hover:#ffffff12;
+  --surface-dialog-shadow:0 20px 64px #00000029;
+}
+
+.glass,.input-panel,.result-panel,.page-shell,.result-empty,
+.natal-layout>.result-panel,.oracle-layout .input-panel,
+body.natal-immersive .natal-layout>.input-panel,
+body.ritual-immersive .oracle-layout>.input-panel,
+.atlas-drawer,.atlas-filter-panel,.atlas-toolbar,.atlas-legend,
+.music-dock,.music-panel,.control-options,.modal {
+  border:0;
+  box-shadow:none;
+}
+.app-header,.app-header #nav,.app-header .birthday-book-button,
+.app-footer .return-nebula,.app-footer .music-dock {
+  border:0;
+  box-shadow:none;
+}
+.page-heading>.toolbar,.page-shell .page-heading>.toolbar {
+  border:0;background:none;box-shadow:none;padding:0;
+}
+.setting-block {
+  border:0;border-radius:0;background:none;box-shadow:none;
+  padding:0;margin:0 0 40px;
+}
+.setting-block:last-child {margin-bottom:0}
+.setting-block h3 {font-size:17px;font-weight:600;margin:0 0 16px;letter-spacing:0}
+.setting-block .fields {margin-top:20px}
+.birth-picker {border:0;background:var(--surface-well);box-shadow:none}
+
+input:not([type=checkbox]):not([type=range]):not([type=color]),textarea,select,.select-trigger {
+  border:0;background:var(--surface-input);box-shadow:none;
+  scroll-margin-block:24px;
+}
+input:focus,textarea:focus,select:focus,.select-trigger:focus-visible {
+  outline:2px solid var(--ui-focus);outline-offset:2px;box-shadow:none;
+}
+.primary,.secondary,.appearance-options>button,
+.appearance-options>button[aria-pressed=true],.appearance-preview {
+  border:0;box-shadow:none;
+}
+.secondary {background:var(--surface-well)}
+.secondary:hover {background:var(--surface-hover)}
+.appearance-options>button[aria-pressed=true] {font-weight:650}
+
+.module-option {border:0;border-radius:12px}
+.module-list {gap:8px}
+.module-option:hover {background:var(--surface-hover)}
+.fact,.data-item,.conversation-message,.natal-selection,.insight,
+.natal-fact,.natal-facts>.natal-fact:first-child,.natal-art,
+.natal-big-three,.natal-big-three>button,.natal-positions,
+.natal-pillar,.natal-palace,.natal-rashi>button {
+  border:0;box-shadow:none;
+}
+.natal-selection,.insight {border-radius:12px}
+.result-tabs {border:0;box-shadow:none;background:none}
+.editor-section,.birth-editor-modal details {border:0}
+.editor-section {padding-top:0;margin-top:28px}
+.place-auto-zone {border:0;background:none;padding:4px 0;box-shadow:none}
+.place-map-tabs,.person-color-picker {border:0;background:none;box-shadow:none}
+.modal {box-shadow:var(--surface-dialog-shadow)}
+.modal>.toolbar,.birth-editor-modal>.toolbar {
+  border:0;margin-inline:0;padding-inline:0;
+}
+
+/* A noninteractive focus destination must not draw a viewport-sized rectangle. */
+#workspace:focus-visible,#home:focus-visible {outline:none}
+#workspace:focus-visible .page-title {text-decoration:underline;text-underline-offset:.25em}
+.result-body[role=tabpanel]:focus-visible {outline:none;box-shadow:inset 3px 0 var(--ui-focus)}
+
+@media (min-width:901px) {
+  #workspace:has(>.page-shell) {
+    max-width:1100px;margin-inline:auto;overflow:auto;pointer-events:auto;
+    perspective:none;background:var(--silver-glass);border-radius:18px;
+    scrollbar-gutter:stable;scroll-padding-block:28px;
+    mask-image:linear-gradient(#000 0,#000 calc(100% - 20px),transparent 100%);
+  }
+  .page-shell {
+    height:auto;min-height:100%;overflow:visible;
+    background:none;backdrop-filter:none;border-radius:0;
+    padding:36px 40px 56px;
+  }
+  .settings-grid {column-gap:48px;align-items:start}
+  .setting-block .setting-block {background:none}
+  .input-panel,.result-panel {scroll-padding-block:28px;padding-bottom:36px}
+  .modal {padding-bottom:28px;scroll-padding-block:24px}
+  .birth-editor-modal>.toolbar {bottom:-28px;margin-bottom:-28px;padding-block:18px 16px}
+}
+
+@media (max-width:900px) {
+  :root[data-mobile-theme] {
+    --surface-well:var(--m-soft);
+    --surface-input:var(--m-soft);
+    --surface-hover:var(--m-active);
+  }
+  .setting-block {padding:0;margin:8px 0 36px;background:none;border:0}
+  .setting-block:last-child {margin-bottom:8px}
+  .settings-grid>div+div {margin-top:0}
+  .appearance-options>button {background:none;border:0;padding:10px 8px}
+  .appearance-options>button[aria-pressed=true] {background:var(--m-active);box-shadow:none}
+  .appearance-preview,.appearance-preview.dark,.appearance-preview.system {border:0}
+  .module-option {background:var(--m-surface);border:0;box-shadow:none}
+  .birth-picker,.natal-selection,.insight {background:var(--m-soft);border:0}
+  .natal-big-three,body.natal-immersive .natal-big-three,
+  .natal-big-three>button,.natal-positions,
+  .natal-pillar,.natal-palace,.natal-rashi>button,
+  .natal-facts>.natal-fact:first-child {border:0;box-shadow:none}
+  .modal,.birth-editor-modal,
+  body.mobile-shell>.music-root .music-panel {border:0;box-shadow:var(--surface-dialog-shadow)}
+  .modal>.toolbar,.birth-editor-modal>.toolbar {
+    bottom:-18px;margin:20px 0 -18px;padding:16px 0 18px;border:0;
+  }
+  .place-auto-zone {background:none}
+  .workspace:not(:has(>.birthday-atlas)) {
+    padding-bottom:40px;scroll-padding-block:20px;
+    mask-image:linear-gradient(#000 0,#000 calc(100% - 20px),transparent 100%);
+  }
+}

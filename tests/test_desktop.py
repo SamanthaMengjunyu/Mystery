@@ -7,12 +7,12 @@ import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import urllib.error
 import urllib.request
 
 from desktop.backend import Backend, MODULES
-from desktop.app import create_server
+from desktop.app import _read_ui_status, create_server
 
 
 class DesktopTest(unittest.TestCase):
@@ -291,6 +291,25 @@ class DesktopTest(unittest.TestCase):
         self.assertNotIn("api_key", person)
         self.assertNotIn("result", person)
         self.assertNotIn("must-not-save", json.dumps(self.backend.birthdays()))
+
+
+class NativeUIProbeTest(unittest.TestCase):
+    def test_macos_ui_probe_preserves_csp(self):
+        window = Mock()
+        window.run_js.return_value = '{"ready": "true", "nodes": 12}'
+        with patch("desktop.app.sys.platform", "darwin"):
+            status = _read_ui_status(window, "({ready:'true',nodes:12})")
+        self.assertEqual(status, {"ready": "true", "nodes": 12})
+        window.run_js.assert_called_once_with("JSON.stringify(({ready:'true',nodes:12}))")
+        window.evaluate_js.assert_not_called()
+
+    def test_other_webviews_keep_existing_probe(self):
+        window = Mock()
+        window.evaluate_js.return_value = {"ready": "true"}
+        with patch("desktop.app.sys.platform", "win32"):
+            self.assertEqual(_read_ui_status(window, "({ready:'true'})"), {"ready": "true"})
+        window.evaluate_js.assert_called_once_with("({ready:'true'})")
+        window.run_js.assert_not_called()
 
 
 if __name__ == "__main__": unittest.main()

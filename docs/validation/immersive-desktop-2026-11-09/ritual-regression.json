@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "checks": [
+    "tarot: manual wash commits on finish, cut/pick/save/replay, keyboard and reduced motion",
+    "lenormand: manual wash commits on finish, cut/pick/save/replay, keyboard and reduced motion",
+    "liuyao: six per-throw inputs, lost-response retry, save/replay, no raw trail retained",
+    "cancel/reprepare/navigation before finish do not create a deck",
+    "normal-motion wash and clean module lifecycle"
+  ]
+}

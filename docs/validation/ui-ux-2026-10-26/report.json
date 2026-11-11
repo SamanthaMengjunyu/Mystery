@@ -1,0 +1,47 @@
+{
+  "checks": [
+    "desktop: six destinations, navigation semantics and viewport bounds",
+    "desktop: ten module forms have labels and fit the viewport",
+    "desktop: four real charts and result tabs support arrows/Home/End without triggering scene navigation",
+    "desktop: calculation errors persist inline and inputs survive",
+    "desktop: filtered empty copy/count, native modal background isolation, disabled controls and restored delete-button focus",
+    "desktop: birthday dialog and custom picker within native modal work",
+    "desktop: 3 viewport sizes, keyboard skip link and final screenshots",
+    "mobile: six destinations, navigation semantics and viewport bounds",
+    "mobile: ten module forms have labels and fit the viewport",
+    "mobile: four real charts and result tabs support arrows/Home/End without triggering scene navigation",
+    "mobile: calculation errors persist inline and inputs survive",
+    "mobile: filtered empty copy/count, native modal background isolation, disabled controls and restored delete-button focus",
+    "mobile: birthday dialog and reduced keyboard viewport work",
+    "mobile: 6 viewport sizes in both themes, keyboard skip link and final screenshots"
+  ],
+  "screens": [
+    "docs/validation/ui-ux-2026-10-26/desktop-bazi.png",
+    "docs/validation/ui-ux-2026-10-26/desktop-settings-desktop-1000.png",
+    "docs/validation/ui-ux-2026-10-26/desktop-charts-final.png",
+    "docs/validation/ui-ux-2026-10-26/mobile-bazi.png",
+    "docs/validation/ui-ux-2026-10-26/mobile-keyboard-dialog.png",
+    "docs/validation/ui-ux-2026-10-26/mobile-settings-light-390.png",
+    "docs/validation/ui-ux-2026-10-26/mobile-settings-dark-390.png",
+    "docs/validation/ui-ux-2026-10-26/mobile-charts-final.png"
+  ],
+  "errors": [],
+  "nativeDeviceTest": false,
+  "desktopVersion": "0.11.3",
+  "mobileVersion": "0.11.1",
+  "mobileContrast": {
+    "light": {
+      "mutedOnSurface": 5.426250774023936,
+      "mutedOnBackground": 5.176498846952558,
+      "primaryButton": 6.096323780598399,
+      "errorToast": 6.84881965673572
+    },
+    "dark": {
+      "mutedOnSurface": 8.257277472989118,
+      "mutedOnBackground": 9.314964975403807,
+      "primaryButton": 8.295977511312437,
+      "errorToast": 10.192214654819223
+    }
+  },
+  "ok": true
+}

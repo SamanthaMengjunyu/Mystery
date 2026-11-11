@@ -21,11 +21,11 @@ class AmbientTest(unittest.TestCase):
 
     def test_audio_folder_scope_recursion_and_persistence(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp).resolve();data=root/'data';data.mkdir();folder=root/'songs';folder.mkdir();(folder/'nested').mkdir()
+            root=Path(tmp);data=root/'data';data.mkdir();folder=root/'songs';folder.mkdir();(folder/'nested').mkdir()
             (folder/'song.MP3').write_bytes(b'1234567890');(folder/'ignore.txt').write_text('private');(folder/'nested/second.wav').write_bytes(b'wave')
             music=MusicLibrary(data);self.assertEqual(music.choose(),{'native':False});music.folder_picker=lambda:folder
             library=music.choose();self.assertEqual(len(library['tracks']),2);identity=next(t['id'] for t in library['tracks'] if t['name']=='song')
-            self.assertEqual(music.resolve(identity)[0],(folder/'song.MP3').resolve())
+            self.assertEqual(music.resolve(identity)[0],folder/'song.MP3')
             for value in ['../ignore.txt','../../secret',str(folder/'ignore.txt')]:
                 with self.assertRaises(FileNotFoundError):music.resolve(value)
             music.save({'recursive':False,'volume':.2,'mode':'shuffle','folder':'C:/not-selected'})

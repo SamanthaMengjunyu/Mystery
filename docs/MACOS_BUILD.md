@@ -1,104 +1,107 @@
-# macOS 当前构建状态
+# Mystery 12.0 macOS 构建与交接
 
-2026-10-16：Apple Silicon arm64，macOS 27.0.1，Python 3.11.15，Node 24.14.1。
-已生成 `.app` 和 `.pkg`，14 组冻结自检通过，应用 ad-hoc 签名验证通过。PKG 未签名、未公证，安装位置为 `/Applications`。原生 UI、权限、实际安装卸载和干净机器验收未完成。Intel 与最低支持系统未验证。
+交接包的 `github/` 是工程根目录；同级 `release/windows/12.0/` 和 `release/android/1.0.0/` 保留现有发布文件。Windows 安装包不能转换成 Mac 应用，需在 Mac 从此源码构建 `.app` 和 `.dmg`。
 
-本次环境的 hdiutil 无法使用磁盘管理服务，改用 `--format pkg`；默认 DMG 仍可在正常构建主机使用。图标通过 PNG-backed ICNS 封装，不依赖 iconutil。PKG 未发布，源码仓库保持 private。以下交接说明保留为复现与后续验收参考，历史“尚未执行”状态以本段为准。
+本次已在 Apple Silicon macOS 27.0.1 使用 Python 3.12.16 与 Node v24.14.1 完成 arm64 构建、ad-hoc 开发签名、157 项源码测试、9 组前端逻辑检查、14 项冻结功能自检和原生 WebView／WebGL 初始化检查。未做 Developer ID 公证、Intel 架构及干净 Mac 验收；完整交互验收状态以附件清单为准。Android 独立版本仍为 1.0.0。
 
-构建命令可在下文示例末尾加 `--format pkg`。安装包包含项目对应源码、pyswisseph 源码和许可；源码目录不包含任何安装包。
-
----
-
-# Mystery 0.11.1 macOS 打包交接
-
-接收者使用交接包的 `repository/` 作为工程根目录。`release-assets/` 里的 setup.exe 供 Windows 功能核对，不能转换成 macOS 程序。Mac 必须从 Python、JavaScript 和离线资源重新构建。
-
-## 当前状态
-
-| 内容 | 状态 |
-| --- | --- |
-| 最新 Windows 0.11.1 安装包及对应源码 | 银灰磨砂界面重建版，哈希可核对 |
-| 交接源码的平台入口 | 已选择 Cocoa、macOS 数据目录及 `runtime/node` |
-| macOS 构建脚本、图标转换与 DMG 入口 | 已提供；尚未在 Mac 执行 |
-| macOS GUI、WebGL、权限、签名及公证 | 需在目标 Mac 实测 |
-| 项目许可证 | 以根目录实际 `LICENSE` 和 `OPEN_SOURCE_HANDOFF.md` 状态为准 |
-
-版本号保持 0.11.1。Windows 已从交接源码重新构建；发布时保留随安装包生成的对应源码 ZIP。Mac 安装包需在目标系统构建。
+Mac 原生检查使用 WKWebView 直接执行并序列化状态，避免 `eval` 被现有内容安全策略拦截；无需放宽 CSP。导航右侧的固定开关显示“固定／已固定”，提供点击提示，并与设置页的“固定显示浮动导航”双向同步。
 
 ## 准备环境
 
-在 Apple Silicon 上构建 `arm64`，在 Intel 或完整 Intel 环境中构建 `x86_64`。Python、Node 和二进制依赖必须使用同一架构。先分别构建两种架构；不要合并两个 PyInstaller 可执行文件来冒充 universal2。[PyInstaller 架构说明](https://pyinstaller.org/en/stable/feature-notes.html#macos-multi-arch-support)
+使用 Python 3.12、同架构的 Node.js，以及 Xcode Command Line Tools。Apple Silicon 对应 `arm64`，Intel 对应 `x86_64`。分别构建两种架构，不要把两个可执行文件拼成 universal2；最低系统版本以构建与实机测试结果为准。[PyInstaller 架构说明](https://pyinstaller.org/en/stable/feature-notes.html#macos-multi-arch-support)
 
-安装 Python 3.11 或 3.12、与架构一致的 Node.js（可优先与 Windows 参考包的 24.14.0 对齐），以及 Xcode Command Line Tools。最低支持 macOS 版本应由实际构建环境和测试结果确定，不能从源码声明推断。
+终端进入解压后的 `Mystery-12.0-Mac-Handoff/`：
 
 ```sh
-xcode-select --install
-python3 -m venv .venv
+shasum -a 256 -c SHA256SUMS.txt
+cd github
+xcode-select --install  # 已安装时跳过这一行
+python3.12 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -r requirements-macos.txt
 .venv/bin/python scripts/check_desktop.py
 .venv/bin/python run_desktop.py
 ```
 
-pywebview 的 macOS 依赖由 pip 按平台解析，包括 PyObjC；不要安装记录了 pythonnet 等 Windows 组件的 `requirements-desktop-lock.txt`。[pywebview 安装说明](https://pywebview.flowrl.com/guide/installation.html)
+关闭应用后继续构建。依赖安装需要联网；不要使用 Windows 的 `requirements-desktop-lock.txt`，macOS 的 PyObjC 等依赖由 pip 按平台解析。[pywebview 安装说明](https://pywebview.flowrl.com/guide/installation.html)
 
-首次安装依赖需要联网。若 pyswisseph 没有适配的 wheel，pip 会从源码编译，因此需要本机编译工具。不需要重跑地理索引生成、生图或 `vendor_iztro.py`，资源已随源码提供。项目许可证已确认为 AGPL-3.0-only，原文在根目录 `LICENSE`。
+资源、地理索引和本地紫微引擎已经随源码提供，无需 npm 安装、重新生图或生成资源。若 pyswisseph 没有对应 wheel，pip 需要本机编译工具。
 
 ## 构建应用和 DMG
 
-准备所用 Node 发行包自己的 `LICENSE` 和 Python 发行版的许可证文件。下面路径和 Bundle ID 必须替换为实际值；Bundle ID 应由发布者控制且升级时保持稳定。
+准备实际使用的 Node 发行包 `LICENSE`、Python 发行版许可证文件及自己的稳定 Bundle ID。下面两处许可证路径和 Bundle ID 是占位值，必须替换；不要把 Windows Python/Node 二进制带到 Mac 使用。
 
 ```sh
 .venv/bin/python scripts/build_macos.py \
-  --node /absolute/path/to/node/bin/node \
+  --node "$(command -v node)" \
   --node-license /absolute/path/to/node/LICENSE \
   --python-license /absolute/path/to/python/LICENSE \
   --bundle-id com.YOURDOMAIN.mystery \
-  --swiss-source ../release-assets/pyswisseph-2.10.3.2.tar.gz
+  --swiss-source ../release/windows/12.0/pyswisseph-2.10.3.2.tar.gz
 ```
 
-省略 `--swiss-source` 时，脚本会下载固定版本并验证固定 SHA-256。脚本将 Node、前端、iztro、tzdata、tzfpy、许可和源码收集到 `.app` 中；用系统工具将透明 PNG 转成 ICNS；检查代码签名并执行冻结后的算法自检；成功后生成 DMG。它不会读取 Windows 构建缓存。
+脚本会核对 Node 架构、上游源码哈希，收集离线资源、许可与对应源码，生成图标、运行 PyInstaller、检查签名并执行冻结算法自检。省略 `--identity` 使用 ad-hoc 开发签名；如已有 Developer ID Application 证书，增加 `--identity "Developer ID Application: YOUR NAME (TEAMID)"`。
 
-产物位于 `output/macos/arm64/` 或 `output/macos/x86_64/`：`Mystery.app`、版本化 DMG、`build-manifest.json`、`requirements-macos-resolved.txt`。最后一项是该 Mac 实际解析的依赖版本记录。
-
-同目录还保留 `sources/` 中的对应源码和上游源码，以及按架构命名的第三方许可 ZIP，供 `collect_release_assets.py` 汇总为 GitHub Release 附件。
-
-省略 `--identity` 会生成 ad-hoc 开发签名。公开分发时，使用已配置的 Developer ID Application 证书，增加 `--identity "Developer ID Application: YOUR NAME (TEAMID)"` 并完成公证。脚本中的 JIT entitlement 用于内嵌 Node；实际签名与权限行为仍须检查。
+产物位于 `output/macos/arm64/` 或 `output/macos/x86_64/`，包含 `Mystery.app`、`Mystery-12.0-macos-<架构>.dmg`、构建清单、依赖记录、`sources/` 和许可 ZIP。构建不等于已完成 macOS 验收。
 
 ## 原生验收
 
-先在开发 Mac 上完成，再在没有 Python、Node 和项目目录的干净 Mac 上检查，确保实际使用的是内嵌资源。
-
-- 从 DMG 拖入 Applications 后，以 Finder 双击启动；中文目录、空格路径、重启后启动均正常。
-- 主星、三维星云、四类命盘、牌面、离线地球、五类问事及导航可用；重点检查 WKWebView 的 WebGL 2 和滚动、拖动、全屏行为。
-- 十个算法自检全部成功，尤其确认紫微使用内嵌 Node，时区查询使用内嵌 tzfpy 数据。
-- 创建、编辑、重启读取生日簿；检查星迹回放、导入导出、跨时区提醒。自检使用临时数据，不使用真实朋友资料。
-- 验证文件夹选择、本地音乐、可播放网络直链，以及系统定位的同意、拒绝、超时和设置关闭。若 WKWebView 不提供定位，拒绝和回退应保持可用。
-- AI 先使用离线模拟测试；如需真实服务，由测试者自行提供 Key，单独选择是否调用。
-- 数据写入 `~/Library/Application Support/Mystery`，启动异常日志也在这里。删除应用后数据保留。
-
-原生 UI 自检示例（先创建输出目录）：
+以下命令在 `github/` 执行。`ARCH` 使用当前 Python 的架构，避免 Rosetta 终端与硬件架构混淆。
 
 ```sh
-mkdir -p .cache/mac-ui
-output/macos/arm64/Mystery.app/Contents/MacOS/Mystery \
-  --ui-test .cache/mac-ui/report.json --data-dir .cache/mac-ui/data
+ARCH="$(.venv/bin/python -c 'import platform; print(platform.machine())')"
+mkdir -p "$PWD/.cache/mac-ui/$ARCH"
+"$PWD/output/macos/$ARCH/Mystery.app/Contents/MacOS/Mystery" \
+  --ui-test "$PWD/output/macos/$ARCH/ui-report.json" \
+  --data-dir "$PWD/.cache/mac-ui/$ARCH"
+.venv/bin/python -c 'import json, pathlib, platform; p=pathlib.Path("output/macos")/platform.machine()/"ui-report.json"; r=json.loads(p.read_text()); print(r); assert r.get("ok") is True'
 ```
 
-Intel 构建替换路径中的架构。必须打开 JSON 检查 `ok: true`；进程退出本身不代表 UI 验证通过。该检查只验证初始化，不能替代上面的交互验收。
+然后从 DMG 拖入 Applications，以 Finder 启动并检查：
 
-## 公证和发布
+- 首页星云、导航收起与召唤、缩放、拖动、WebGL 和减少动态效果设置。
+- 四类命盘、问事、抽牌、翻书、AI 提示词导出及复制。
+- 生日簿、星迹、导入导出，重启后记录保留；个人资料只留在本机。
+- 文件夹选择、本地音乐、系统定位同意与拒绝，以及空格和中文路径。
+- 在未安装 Python/Node 的干净 Mac 启动，确认使用内嵌资源。
 
-使用自己的 Apple Developer 身份及 Keychain profile。不要将证书、密码、App 专用密码或 Keychain 数据放入仓库。
+自动 UI 报告只证明原生窗口初始化成功，不能代替以上交互检查。数据目录为 `~/Library/Application Support/Mystery`。
+
+## 公证（需要对外分发时）
+
+使用已配置的 Developer ID 签名和自己的 Keychain profile。证书、密码和密钥不要放进交接目录。
 
 ```sh
-xcrun notarytool submit output/macos/arm64/Mystery-0.11.1-macos-arm64.dmg \
+xcrun notarytool submit "output/macos/$ARCH/Mystery-12.0-macos-$ARCH.dmg" \
   --keychain-profile YOUR_PROFILE --wait
-xcrun stapler staple output/macos/arm64/Mystery-0.11.1-macos-arm64.dmg
-xcrun stapler validate output/macos/arm64/Mystery-0.11.1-macos-arm64.dmg
-shasum -a 256 output/macos/arm64/Mystery-0.11.1-macos-arm64.dmg
+xcrun stapler staple "output/macos/$ARCH/Mystery-12.0-macos-$ARCH.dmg"
+xcrun stapler validate "output/macos/$ARCH/Mystery-12.0-macos-$ARCH.dmg"
 ```
 
-仅在公证 Accepted、staple 和干净机器验收成功后，将发行说明标记为已签名并公证。公证附票会改变 DMG 字节；务必重新生成最终大小和 SHA-256，并更新构建清单，而不是沿用构建时的值。脚本默认记录 `notarized: false`、`ui_verified: false`，完成后由验收者依据记录更新。
+仅在实际通过后，依据验收记录更新 `build-manifest.json` 的 `notarized`、`ui_verified`，并保留真实测试结果；脚本默认二者为 false。最终归档会重新计算 DMG 哈希，兼容公证附票后的文件变化。这是站外分发流程，非 Mac App Store 提交。[Apple 公证说明](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
 
-以上是仓库 Release 的站外分发流程，不包含 Mac App Store 上架。[Apple 公证说明](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+## 生成最终可提交 ZIP
+
+完成构建和验收后，在 `github/` 执行：
+
+```sh
+.venv/bin/python -B scripts/package_submission.py --final
+```
+
+脚本自动查找 `output/macos/arm64/` 和 `output/macos/x86_64/`，要求每个已有架构的冻结算法自检、`ui-report.json` 均通过，并核对 Mac 对应源码与当前仓库一致。只有一台架构的 Mac 时可以先交付单架构，不会声称支持另一架构。
+
+需要从另一台 Mac 合并架构时，复制那台机器的整个架构产物目录到本机 `output/macos/` 后执行同一命令。也可重复传入 `--macos-dir /absolute/path/to/arm64 --macos-dir /absolute/path/to/x86_64`。两台 Mac 必须使用同一份交接源码。
+
+最终在交接根目录生成 `Mystery-12.0-Final-Submission.zip` 和 `.zip.sha256`，目录为：
+
+```text
+github/                              待提交仓库代码
+release/windows/12.0/                原始 Windows 发布文件
+release/android/1.0.0/               原始 Android 发布文件
+release/macos/12.0/arm64/            已验证的 Mac arm64 附件（如有）
+release/macos/12.0/x86_64/           已验证的 Mac Intel 附件（如有）
+DELIVERY_MANIFEST.json               平台、验收状态和逐文件哈希
+SHA256SUMS.txt                       解压后的完整性校验
+```
+
+不会打包 `.local/`、虚拟环境、缓存、个人数据库或签名资料，也不会上传或发布。现有文件不会被覆盖；需要再次归档时用 `--output /absolute/path/to/new-name.zip`。Windows 对应源码 ZIP 保留原样；当前仓库相对它的交接文档与工具变更列于 `DELIVERY_MANIFEST.json`，应用功能源码不因此改变。

@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "measurements": [
+    {
+      "width": 1440,
+      "height": 940,
+      "invitationBottomGap": 24
+    },
+    {
+      "width": 1000,
+      "height": 700,
+      "invitationBottomGap": 24
+    },
+    {
+      "width": 800,
+      "height": 640,
+      "invitationBottomGap": 38
+    },
+    {
+      "mapLegendGap": 24
+    }
+  ]
+}

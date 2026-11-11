@@ -1,0 +1,3567 @@
+{
+  "checks": [
+    "1000x700: six destinations, ten forms, aligned chrome, reachable settings and no horizontal clipping",
+    "1280x800: six destinations, ten forms, aligned chrome, reachable settings and no horizontal clipping",
+    "1440x940: six destinations, ten forms, aligned chrome, reachable settings and no horizontal clipping",
+    "1920x1080: six destinations, ten forms, aligned chrome, reachable settings and no horizontal clipping",
+    "800x640: six destinations, ten forms, aligned chrome, reachable settings and no horizontal clipping",
+    "Four calculated charts, overview/raw keyboard tabs and immersive layout",
+    "Birthday modal action clearance, modal shortcut isolation, focus restoration and map panels",
+    "Explicit collapse, inert hidden controls, restored focus, reclaimed space, Enter/click, Alt+N and top-edge pointer recall",
+    "Automatic collapse after idle, pointer/focus protection and immediate settings pin synchronization",
+    "Scrollable music panel and navigation isolation during focus mode"
+  ],
+  "screens": [
+    "docs/validation/desktop-layout-2026-11-09/tarot-immersive-1000.png",
+    "docs/validation/desktop-layout-2026-11-09/settings-bottom-1000.png",
+    "docs/validation/desktop-layout-2026-11-09/settings-1000.png",
+    "docs/validation/desktop-layout-2026-11-09/tarot-immersive-1440.png",
+    "docs/validation/desktop-layout-2026-11-09/settings-bottom-1440.png",
+    "docs/validation/desktop-layout-2026-11-09/settings-1440.png",
+    "docs/validation/desktop-layout-2026-11-09/astrology-1000.png",
+    "docs/validation/desktop-layout-2026-11-09/birthday-dialog-1000.png",
+    "docs/validation/desktop-layout-2026-11-09/birthday-atlas-1000.png",
+    "docs/validation/desktop-layout-2026-11-09/navigation-collapsed-1000.png",
+    "docs/validation/desktop-layout-2026-11-09/music-panel-1000.png"
+  ],
+  "measurements": [
+    {
+      "label": "1000/home",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": null,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/charts",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/oracles",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/birthdays",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1000,
+        "bottom": 700,
+        "width": 1000,
+        "height": 700
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/records",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/settings",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-bazi",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-ziwei",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-astro",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-jyotish",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-solar",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-liuyao",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-meihua",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-tarot",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-lenormand",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/form-answers",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1000/immersive-tarot",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1000,
+        "bottom": 700,
+        "width": 1000,
+        "height": 700
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/home",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": null,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/charts",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 90,
+        "y": 122,
+        "right": 1190,
+        "bottom": 696,
+        "width": 1100,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/oracles",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 90,
+        "y": 122,
+        "right": 1190,
+        "bottom": 696,
+        "width": 1100,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/birthdays",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 800
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/records",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 90,
+        "y": 122,
+        "right": 1190,
+        "bottom": 696,
+        "width": 1100,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/settings",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 90,
+        "y": 122,
+        "right": 1190,
+        "bottom": 696,
+        "width": 1100,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-bazi",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-ziwei",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-astro",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-jyotish",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-solar",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-liuyao",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-meihua",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-tarot",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-lenormand",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/form-answers",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1248,
+        "bottom": 696,
+        "width": 1216,
+        "height": 574
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1280/immersive-tarot",
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1248,
+        "bottom": 98,
+        "width": 1216,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 800
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 720,
+        "right": 1248,
+        "bottom": 776,
+        "width": 1216,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/home",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": null,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/charts",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 170,
+        "y": 122,
+        "right": 1270,
+        "bottom": 836,
+        "width": 1100,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/oracles",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 170,
+        "y": 122,
+        "right": 1270,
+        "bottom": 836,
+        "width": 1100,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/birthdays",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1440,
+        "bottom": 940,
+        "width": 1440,
+        "height": 940
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/records",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 170,
+        "y": 122,
+        "right": 1270,
+        "bottom": 836,
+        "width": 1100,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/settings",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 170,
+        "y": 122,
+        "right": 1270,
+        "bottom": 836,
+        "width": 1100,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-bazi",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-ziwei",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-astro",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-jyotish",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-solar",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-liuyao",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-meihua",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-tarot",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-lenormand",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/form-answers",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1408,
+        "bottom": 836,
+        "width": 1376,
+        "height": 714
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1440/immersive-tarot",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1408,
+        "bottom": 98,
+        "width": 1376,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1440,
+        "bottom": 940,
+        "width": 1440,
+        "height": 940
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 860,
+        "right": 1408,
+        "bottom": 916,
+        "width": 1376,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/home",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": null,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/charts",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 410,
+        "y": 122,
+        "right": 1510,
+        "bottom": 976,
+        "width": 1100,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/oracles",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 410,
+        "y": 122,
+        "right": 1510,
+        "bottom": 976,
+        "width": 1100,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/birthdays",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/records",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 410,
+        "y": 122,
+        "right": 1510,
+        "bottom": 976,
+        "width": 1100,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/settings",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 410,
+        "y": 122,
+        "right": 1510,
+        "bottom": 976,
+        "width": 1100,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-bazi",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-ziwei",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-astro",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-jyotish",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-solar",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-liuyao",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-meihua",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-tarot",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-lenormand",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/form-answers",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 32,
+        "y": 122,
+        "right": 1888,
+        "bottom": 976,
+        "width": 1856,
+        "height": 854
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "1920/immersive-tarot",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 32,
+        "y": 24,
+        "right": 1888,
+        "bottom": 98,
+        "width": 1856,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 32,
+        "y": 1000,
+        "right": 1888,
+        "bottom": 1056,
+        "width": 1856,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "800/home",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": null,
+      "contentTop": 120
+    },
+    {
+      "label": "800/charts",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/oracles",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/birthdays",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 800,
+        "bottom": 640,
+        "width": 800,
+        "height": 640
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/records",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/settings",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-bazi",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-ziwei",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-astro",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-jyotish",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-solar",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-liuyao",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-meihua",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-tarot",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-lenormand",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/form-answers",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 24,
+        "y": 120,
+        "right": 776,
+        "bottom": 536,
+        "width": 752,
+        "height": 416
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "800/immersive-tarot",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 776,
+        "bottom": 96,
+        "width": 752,
+        "height": 72
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 800,
+        "bottom": 640,
+        "width": 800,
+        "height": 640
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 560,
+        "right": 776,
+        "bottom": 616,
+        "width": 752,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 120
+    },
+    {
+      "label": "bazi/result",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "bazi/overview",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "bazi/immersive-toggle",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "ziwei/result",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "ziwei/overview",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "ziwei/immersive-toggle",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "astro/result",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "astro/overview",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "astro/immersive-toggle",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "jyotish/result",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "jyotish/overview",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "jyotish/immersive-toggle",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "birthday-dialog",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1000,
+        "bottom": 700,
+        "width": 1000,
+        "height": 700
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "atlas-filter",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1000,
+        "bottom": 700,
+        "width": 1000,
+        "height": 700
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "atlas-drawer",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 0,
+        "y": 0,
+        "right": 1000,
+        "bottom": 700,
+        "width": 1000,
+        "height": 700
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    },
+    {
+      "label": "music-panel",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "header": {
+        "x": 24,
+        "y": 24,
+        "right": 976,
+        "bottom": 98,
+        "width": 952,
+        "height": 74
+      },
+      "workspace": {
+        "x": 24,
+        "y": 122,
+        "right": 976,
+        "bottom": 596,
+        "width": 952,
+        "height": 474
+      },
+      "workspaceScroll": 0,
+      "footer": {
+        "x": 24,
+        "y": 620,
+        "right": 976,
+        "bottom": 676,
+        "width": 952,
+        "height": 56
+      },
+      "dockReturnOverlap": false,
+      "contentTop": 122
+    }
+  ],
+  "errors": [],
+  "nativeWebViewTest": false,
+  "ok": true
+}

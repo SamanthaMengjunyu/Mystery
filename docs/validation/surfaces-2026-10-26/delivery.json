@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "desktop_version": "0.11.4",
+  "exe_sha256": "ee12a42fe355f699294b7bfd29a5443f12304623ab26e210a0af3390e417c7f6",
+  "desktop_web_assets_match": 142,
+  "apk": "Android\\Mystery-0.11.1-mobile-r8.apk",
+  "apk_sha256": "afd40b4c34bd81ba2047122fa4ea54c4c04f8aeee3234f09c58657c28c0f9090",
+  "apk_version_code": 1108,
+  "same_signer_as_r7": true,
+  "apk_overrides_match": true,
+  "root_entry_matches_mobile": true,
+  "preserved_runtime_and_art": 104,
+  "dex_hierarchy": {
+    "class_count": 26,
+    "packaged_inheritance_links_checked": 1,
+    "activity": "Lcom/samanthamengjunyu/mystery/MobileActivity;",
+    "activity_super": "Lcom/samanthamengjunyu/mystery/MainActivity;",
+    "host_flags": 1,
+    "activity_instantiable": true
+  },
+  "surface_checks": 6,
+  "ui_regression_checks": 14,
+  "screenshots": 10,
+  "installer": {
+    "version": "0.11.4",
+    "filename": "Mystery-0.11.4-setup.exe",
+    "bytes": 98023756,
+    "sha256": "958fa31ce9588e974851514ccd32c58cae5450a13d9490965356b55fcad74285",
+    "installed_exe": "Mystery-0.11.4.exe",
+    "installed_exe_sha256": "ee12a42fe355f699294b7bfd29a5443f12304623ab26e210a0af3390e417c7f6",
+    "scope": "current user",
+    "data_preserved_on_uninstall": true
+  },
+  "windows_native_ui_tested": false,
+  "installer_lifecycle_tested": false,
+  "android_device_tested": false,
+  "macos_tested": false,
+  "limits": "UI served by the actual EXE and signed APK preview; prior native WebView and registry limitations remain. No device/system UI validation."
+}

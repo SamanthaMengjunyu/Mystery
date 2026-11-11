@@ -13,7 +13,7 @@
 
 Windows x64：下载 `Mystery-0.11.1-setup.exe`；需要 Windows 10/11、WebView2 和 WebGL 2。此为最新源码重建版，已含新版磨砂界面。当前 Windows 安装包未进行代码签名。
 
-macOS：已本地构建 Apple Silicon arm64 PKG，构建系统 macOS 27.0.1。14 组冻结自检通过。应用 ad-hoc 签名，PKG 未签名、未公证；原生 UI、权限及干净机器安装尚待验收。Intel 和最低系统版本未验证。当前不发布安装包，仓库保持 private。
+macOS：发布者请在 Mac 完成构建和验收后，将本段替换为实际上传的 DMG 架构、最低实测系统版本、签名及公证状态。当前交接中的脚本尚未在 Mac 主机执行。
 
 附件中的 `SHA256SUMS.txt` 用于核对下载文件。Windows 对应源码为 `Mystery-0.11.1-source.zip`；Mac 对应源码另按架构命名。固定版本 `pyswisseph-2.10.3.2.tar.gz` 和许可附件一并提供。
 

@@ -50,9 +50,12 @@ def main():
     icon = work / 'Mystery.ico'
     make_icon(icon)
     version = work / 'version.txt'
-    version_tuple = tuple(map(int, VERSION.split('.'))) + (0,)
+    version_parts = tuple(map(int, VERSION.split('.')))
+    if not 1 <= len(version_parts) <= 4 or any(not 0 <= value <= 65535 for value in version_parts):
+        raise ValueError('Windows version must contain one to four numbers in 0..65535')
+    version_tuple = version_parts + (0,) * (4 - len(version_parts))
     version.write_text(f"VSVersionInfo(ffi=FixedFileInfo(filevers={version_tuple},prodvers={version_tuple},mask=0x3f,flags=0,OS=0x40004,fileType=0x1,subtype=0,date=(0,0)),kids=[StringFileInfo([StringTable('040904B0',[StringStruct('CompanyName','Mystery'),StringStruct('FileDescription','Mystery Desktop'),StringStruct('FileVersion','{VERSION}'),StringStruct('InternalName','Mystery'),StringStruct('ProductName','Mystery'),StringStruct('ProductVersion','{VERSION}')])]),VarFileInfo([VarStruct('Translation',[1033,1200])])])",encoding='utf-8')
-    cmd = [sys.executable,'-m','PyInstaller','--noconfirm',*([] if args.reuse_build else ['--clean']),'--onefile','--windowed','--name','Mystery',
+    cmd = [sys.executable,str(ROOT/'scripts'/'pyinstaller_windows.py'),'--noconfirm',*([] if args.reuse_build else ['--clean']),'--onefile','--windowed','--name','Mystery',
            '--distpath',str(ROOT/'output'/'release'),'--workpath',str(work/'pyinstaller'),'--specpath',str(work),
            '--paths',str(ROOT),'--icon',str(icon),'--version-file',str(version),
            '--collect-submodules','mystery','--collect-data','mystery',
@@ -66,6 +69,8 @@ def main():
            str(ROOT/'run_desktop.py')]
     subprocess.run(cmd,cwd=ROOT,check=True)
     exe = ROOT/'output'/'release'/'Mystery.exe'
+    subprocess.run([sys.executable,str(ROOT/'scripts'/'pyinstaller_windows.py'),
+                    '--checksum',str(exe)],cwd=ROOT,check=True)
     versioned = exe.with_name(f'Mystery-{VERSION}.exe')
     shutil.copy2(exe, versioned)
     manifest = {'product':'Mystery','version':VERSION,'platform':'Windows x64','python':sys.version,

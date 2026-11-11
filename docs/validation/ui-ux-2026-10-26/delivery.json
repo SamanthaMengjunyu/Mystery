@@ -1,0 +1,57 @@
+{
+  "version": "0.11.3",
+  "ok": true,
+  "exe": "output\\release\\Mystery-0.11.3.exe",
+  "exe_sha256": "e58cf1eb0e4012a0683771a6828f67c087a9d5902e1053c652c4cf98472f2103",
+  "apk": "Android\\Mystery-0.11.1-mobile-r7.apk",
+  "apk_sha256": "ea4d00a63011219faf5865a0ec8ee0950e819fded5cf154effeba8ba2c4bf1da",
+  "apk_version_code": 1107,
+  "apk_signer_matches_r6": true,
+  "all_desktop_web_assets_match_sources": true,
+  "desktop_web_asset_count": 141,
+  "all_mobile_overrides_match_sources": true,
+  "frozen_backend_checks": 14,
+  "python_tests": 134,
+  "android_tests": 16,
+  "browser_ui_checks": 14,
+  "mobile_flow_checks": 10,
+  "export_checks": 8,
+  "mobile_contrast": {
+    "light": {
+      "mutedOnSurface": 5.426250774023936,
+      "mutedOnBackground": 5.176498846952558,
+      "primaryButton": 6.096323780598399,
+      "errorToast": 6.84881965673572
+    },
+    "dark": {
+      "mutedOnSurface": 8.257277472989118,
+      "mutedOnBackground": 9.314964975403807,
+      "primaryButton": 8.295977511312437,
+      "errorToast": 10.192214654819223
+    }
+  },
+  "windows_native_webview": {
+    "ok": false,
+    "error": "Main window failed to start"
+  },
+  "windows_previous_version_control": {
+    "ok": false,
+    "error": "Main window failed to start"
+  },
+  "windows_ui_method": "Chromium connected to the actual frozen EXE HTTP server",
+  "windows_installer": {
+    "version": "0.11.3",
+    "filename": "Mystery-0.11.3-setup.exe",
+    "bytes": 95513236,
+    "sha256": "241661e0f162aeb366df970a443905c7efb557f149307692e5ed51c1cf73d587",
+    "installed_exe": "Mystery-0.11.3.exe",
+    "installed_exe_sha256": "e58cf1eb0e4012a0683771a6828f67c087a9d5902e1053c652c4cf98472f2103",
+    "scope": "current user",
+    "data_preserved_on_uninstall": true
+  },
+  "windows_installer_lifecycle_verified": false,
+  "windows_installer_test_error": "RegCreateKeyEx error 5 (access denied); isolated installation rolled back",
+  "android_device_tested": false,
+  "macos_tested": false,
+  "limits": "Native WebView startup failed in this environment for both current and previous versions; Android system UI and sensors are not device-tested."
+}

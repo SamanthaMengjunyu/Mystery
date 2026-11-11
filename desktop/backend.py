@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from contextlib import contextmanager
+from copy import deepcopy
 from datetime import datetime
 import importlib
 import json
@@ -32,6 +33,7 @@ class Backend:
         self.db_path = self.data_dir / "records.sqlite3"
         self.lock = threading.RLock()
         self.sessions = OrderedDict()
+        self.shuffle_requests = OrderedDict()
         self.rituals = OrderedDict()
         self.finished_rituals = OrderedDict()
         self.jobs = {}
@@ -232,14 +234,30 @@ class Backend:
         kwargs = self.random_options(p)
         if module == "tarot":
             kwargs["reversals"] = p.get("reversals", True)
-        private = engine.prepare_shuffle(**kwargs)
-        token = secrets.token_urlsafe(24)
+        request = p.get("shuffle_request")
+        if request is not None and (not isinstance(request, str) or not re.fullmatch(r"[0-9a-f]{32}", request)):
+            raise ValueError("洗牌请求标识无效")
+        from mystery.randomness import digest
+        fingerprint = digest({"module": module, "options": kwargs})
         with self.lock:
             now = time.monotonic()
+            if request in self.shuffle_requests:
+                previous, token, at = self.shuffle_requests[request]
+                if previous != fingerprint:
+                    raise ValueError("本次洗牌输入已经确定，请重新准备")
+                if now - at >= 1800 or token not in self.sessions:
+                    raise ValueError("本次牌堆已结束，请重新准备")
+                return {"session": token, "count": 78 if module == "tarot" else 36}
+            private = engine.prepare_shuffle(**kwargs)
+            token = secrets.token_urlsafe(24)
             self.sessions = OrderedDict((k, v) for k, v in self.sessions.items() if now - v[2] < 1800)
             while len(self.sessions) >= 32:
                 self.sessions.popitem(last=False)
             self.sessions[token] = (module, private, now)
+            if request is not None:
+                self.shuffle_requests[request] = (fingerprint, token, now)
+                while len(self.shuffle_requests) > 64:
+                    self.shuffle_requests.popitem(last=False)
         return {"session": token, "count": 78 if module == "tarot" else 36}
 
     def cut_deck(self, p):
@@ -264,8 +282,25 @@ class Backend:
         module = p.get("module")
         if module not in ("liuyao", "meihua", "answers"):
             raise ValueError("未知卜筮过程")
-        values = {k: v for k, v in p.items() if k not in ("session", "step")}
-        result = self.calculate(values, persist=False)
+        values = deepcopy({k: v for k, v in p.items() if k not in ("session", "step")})
+        incremental = module == "liuyao" and values.get("method") != "manual"
+        if incremental:
+            from mystery.randomness import DrawRandom
+            # Validate the calendar/rules without sampling any future coin tosses.
+            self.calculate({**values, "method": "manual", "tosses": [7] * 6}, persist=False)
+            options = self.random_options(values)
+            extra = {"incremental_liuyao": True, "tosses": [], "throws": [],
+                     "round_evidence": options.get("interaction"),
+                     "rng": DrawRandom("liuyao", seed=options["seed"]) if "seed" in options else None}
+            result = None
+        elif module == "answers":
+            options = self.random_options(values)
+            extra = {"deferred_answer": True, "round_evidence": options.get("interaction"),
+                     "answer_seed": options.get("seed")}
+            result = None
+        else:
+            result = self.calculate(values, persist=False)
+            extra = {}
         total = {"liuyao": 6, "meihua": 3, "answers": 1}[module]
         token = secrets.token_urlsafe(24)
         with self.lock:
@@ -274,8 +309,21 @@ class Backend:
             while len(self.rituals) >= 32:
                 self.rituals.popitem(last=False)
             self.rituals[token] = {"module": module, "inputs": values, "result": result,
-                                   "step": 0, "total": total, "at": now}
+                                   "step": 0, "total": total, "at": now, **extra}
         return {"session": token, "total": total}
+
+    @staticmethod
+    def ritual_evidence(entry, p):
+        """Bind a committed action to its round; raw samples stay transient."""
+        from mystery.randomness import digest, interaction_evidence
+        events = p.get("interaction", [])
+        if not isinstance(events, list) or len(events) > 512:
+            raise ValueError("单次操作最多接受 512 个交互采样")
+        evidence = interaction_evidence(events, app_version=VERSION,
+                                        location=entry["inputs"].get("random_location"))
+        evidence["context_sha256"] = digest({"round": entry["round_evidence"],
+            "step": p["step"], "context": evidence["context_sha256"]})
+        return evidence
 
     def ritual_step(self, p):
         with self.lock:
@@ -285,6 +333,22 @@ class Backend:
             step = p.get("step")
             if type(step) is not int or not 1 <= step <= min(entry["step"] + 1, entry["total"]):
                 raise ValueError("请按顺序完成每一步")
+            if entry.get("incremental_liuyao"):
+                if step > entry["step"]:
+                    from mystery.randomness import DrawRandom
+                    evidence = self.ritual_evidence(entry, p)
+                    rng = entry["rng"] or DrawRandom("liuyao", interaction=evidence)
+                    toss = 6 + sum(rng.randbelow(2) for _ in range(3))
+                    entry["tosses"].append(toss)
+                    entry["throws"].append({"step": step, "toss": toss, "random": rng.evidence})
+                    entry["step"] = step
+                return {"step": step, "tosses": entry["tosses"][:step]}
+            if entry.get("deferred_answer") and entry["result"] is None:
+                from mystery.answers import draw_answer
+                evidence = self.ritual_evidence(entry, p)
+                options = ({"seed": entry["answer_seed"]} if entry["answer_seed"] is not None
+                           else {"interaction": evidence})
+                entry["result"] = draw_answer(str(entry["inputs"].get("question", ""))[:4000], **options)
             entry["step"] = max(entry["step"], step)
             result = entry["result"]
             if entry["module"] == "liuyao":
@@ -303,6 +367,21 @@ class Backend:
             entry = self.rituals.get(p.get("session"))
             if not entry or time.monotonic() - entry["at"] > 1800 or entry["step"] != entry["total"]:
                 raise ValueError("请先完成卜筮过程")
+            if entry.get("incremental_liuyao") and entry["result"] is None:
+                from mystery.randomness import digest
+                result = self.calculate({**entry["inputs"], "method": "manual",
+                                         "tosses": entry["tosses"]}, persist=False)
+                random = deepcopy(entry["throws"][-1]["random"])
+                if random["interaction"] is not None:
+                    evidence = random["interaction"]
+                    phases = [throw["random"]["interaction"] for throw in entry["throws"]]
+                    evidence["event_count"] = sum(phase["event_count"] for phase in phases)
+                    evidence["events_sha256"] = digest([phase["events_sha256"] for phase in phases])
+                    evidence["context_sha256"] = digest({"round": entry["round_evidence"], "throws": phases})
+                result["random"] = random
+                result["replay"]["random"] = deepcopy(random)
+                entry["result"] = result
+                entry["inputs"]["ritual_random"] = {"schema": "six-throws-v1", "throws": deepcopy(entry["throws"])}
             record = self.save(entry["module"], entry["result"], entry["inputs"])
             self.finished_rituals[p["session"]] = (record["id"], time.monotonic())
             while len(self.finished_rituals) > 32:
@@ -461,33 +540,48 @@ class Backend:
         self.update(record)
         return record
 
+    def _ai_context(self, p):
+        """在线调用与离线导出共用同一份追问、历史与对照上下文。"""
+        record = self.get(p["id"])
+        if record["module"] in ("answers", "solar"):
+            raise ValueError("此功能不支持 AI 解读")
+        question = str(p.get("question", "")).strip()[:4000]
+        ref_ids = p.get("refs", [])
+        if not isinstance(ref_ids, list) or len(ref_ids) > 4:
+            raise ValueError("最多选择四份对照记录")
+        refs = []
+        for ref_id in dict.fromkeys(ref_ids):
+            ref = self.get(ref_id)
+            if ref["module"] != record["module"]:
+                raise ValueError("只能对照同一模块的记录")
+            refs.append({k: ref[k] for k in ("label", "result", "interpretation")})
+        if refs and not question:
+            raise ValueError("请选择追问并填写对照问题")
+        return record, question, refs
+
     def prompt(self, p):
         from mystery import llm
-        record = self.get(p["id"])
+        record, question, refs = self._ai_context(p)
         funcs = {"bazi": "build_prompt", "astro": "build_astro_prompt"}
         module = record["module"]
-        if module in ("answers", "solar"):
-            raise ValueError("此功能不需要 AI 提示词")
-        system, user = getattr(llm, funcs.get(module, "build_" + module + "_prompt"))(record["result"])
-        return {"system": system, "user": user}
+        if question:
+            messages = llm.build_followup_messages(module, record["result"], record["interpretation"],
+                                                   record["history"], question, refs=refs)
+        else:
+            system, user = getattr(llm, funcs.get(module, "build_" + module + "_prompt"))(record["result"])
+            messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        roles = {"system": "解读要求与既定事实", "user": "用户", "assistant": "已有 AI 回答"}
+        text = "请遵守以下解读要求，参考已有对话（如有），回答最后一条用户消息。\n\n"
+        text += "\n\n".join(f"【{i}. {roles[m['role']]}】\n{m['content']}" for i, m in enumerate(messages, 1))
+        return {"system": messages[0]["content"], "user": messages[-1]["content"],
+                "messages": messages, "text": text, "kind": "followup" if question else "interpretation"}
 
     def start_ai(self, p):
         from mystery import llm
-        record = self.get(p["id"])
+        record, question, refs = self._ai_context(p)
         module = record["module"]
-        if module in ("answers", "solar"):
-            raise ValueError("此功能不支持 AI 解读")
         config = llm.make_config(p["api_base"], p["api_key"], p["model"], timeout=120, retry=0,
                                  lite_model=p.get("lite_model") or None, fallback=p.get("fallback", False))
-        refs = []
-        for ref_id in p.get("refs", [])[:4]:
-            ref = self.get(ref_id)
-            if ref["module"] != module:
-                raise ValueError("只能对照同一模块的记录")
-            refs.append({k: ref[k] for k in ("label", "result", "interpretation")})
-        question = str(p.get("question", "")).strip()[:4000]
-        if refs and not question:
-            raise ValueError("请选择追问并填写对照问题")
         with self.lock:
             if any(not j["done"] for j in self.jobs.values()):
                 raise ValueError("已有解读正在进行，请等待完成")
@@ -591,6 +685,25 @@ class Backend:
         if action == "ai": return self.start_ai(p)
         if action == "poll": return self.poll(p)
         if action == "models":
-            from mystery.llm import list_models
-            return list_models(p["api_base"], p["api_key"])
+            from mystery.llm import list_models, make_config
+            config = make_config(p.get("api_base"), p.get("api_key"), "model-list")
+            return list_models(config["api_base"], config["api_key"])
+        if action == "test-ai":
+            from mystery.llm import make_config, ping_model
+            from mystery.llm.client import _stream_openai
+            config = make_config(p.get("api_base"), p.get("api_key"), p.get("model"), timeout=30)
+            result = {"ok": False, "model": config["model"], "chat": False, "stream": False, "errors": {}}
+            # 某些服务的非流式路由失败，但应用实际使用的流式路由仍可用；逐项验证。
+            for kind in ("chat", "stream"):
+                try:
+                    if kind == "chat":
+                        reply = ping_model(config["api_base"], config["api_key"], config["model"], timeout=30)
+                    else:
+                        reply = "".join(_stream_openai(config["api_base"], config["api_key"], config["model"],
+                                        [{"role": "user", "content": "只回复：可用"}], 30, {}))
+                    result[kind] = bool(reply)
+                except RuntimeError as error:
+                    result["errors"][kind] = str(error).replace(config["api_key"], "[已隐藏]")[:500]
+            result["ok"] = result["stream"]
+            return result
         raise ValueError("未知操作")

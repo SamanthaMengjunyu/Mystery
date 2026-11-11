@@ -1,0 +1,40 @@
+{
+  "provider": "skyengine",
+  "model": "gemini-3.1-pro-preview",
+  "lite_model": "doubao-seed-1-6-250615",
+  "checks": {
+    "models": {
+      "ok": true,
+      "count": 303,
+      "full_listed": true,
+      "lite_listed": true
+    },
+    "ping_model": {
+      "ok": false,
+      "error": "LLM 接口错误 HTTP 500：{\"error\":{\"code\":2105,\"message\":\"内部错误\",\"details\":[{\"code\":2105,\"message\":\"pick account fail\"},{\"code\":1,\"message\":\"no available account after smart route health filtering\"}],\"trace_id\":\"efe407be6b6044"
+    },
+    "stream_model": {
+      "ok": true,
+      "characters": 2,
+      "usage": {
+        "prompt_tokens": 4,
+        "completion_tokens": 131,
+        "total_tokens": 135
+      }
+    },
+    "ping_lite_model": {
+      "ok": true,
+      "characters": 2
+    },
+    "stream_lite_model": {
+      "ok": true,
+      "characters": 2,
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 23,
+        "total_tokens": 59
+      }
+    }
+  },
+  "ok": false
+}

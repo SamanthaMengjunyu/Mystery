@@ -1,0 +1,2838 @@
+{
+  "checks": [
+    "1000x700: bounded scene, six routes, ten stepped forms, four complete charts, every reading layer and all five settings categories",
+    "1440x940: bounded scene, six routes, ten stepped forms, four complete charts, every reading layer and all five settings categories",
+    "1920x1080: bounded scene, six routes, ten stepped forms, four complete charts, every reading layer and all five settings categories",
+    "800x640: bounded scene, six routes, ten stepped forms, four complete charts, every reading layer and all five settings categories",
+    "All thirteen filtered records reachable through bounded pages; empty filter and page reset work",
+    "Live chart selection stays in place; nested tab keyboards, Escape goes up one level, and repeated tab remounts stay singular",
+    "Home/End remain owned by custom selectors within disclosed settings panels",
+    "Native birthday modal: sequential invalid fields reveal first required step, offline place choice, hidden-step values, notes and real persistence",
+    "Calculation validation reveals the first invalid input step without hidden-field focus errors",
+    "Real wash/cut/pick transitions drive the progressive ritual indicator",
+    "Physical press/release spring settles cleanly; keyboard routes and system reduced motion bypass movement"
+  ],
+  "measurements": [
+    {
+      "label": "1000/home",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/charts",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/oracles",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/birthdays",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/records",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/settings",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-bazi",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/bazi/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/bazi/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/bazi/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/bazi/step-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-ziwei",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/ziwei/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/ziwei/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/ziwei/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/ziwei/step-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-astro",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/astro/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/astro/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/astro/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/astro/step-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-jyotish",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/jyotish/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/jyotish/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/jyotish/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/jyotish/step-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-solar",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/solar/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/solar/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/solar/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/solar/step-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-liuyao",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/liuyao/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/liuyao/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/liuyao/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-meihua",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/meihua/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/meihua/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/meihua/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/meihua/step-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-tarot",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/tarot/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/tarot/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/tarot/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-lenormand",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/lenormand/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/lenormand/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/lenormand/step-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/input-answers",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/answers/step-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/answers/step-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/chart-bazi",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/bazi/view-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/bazi/view-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/bazi/view-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/bazi/view-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/chart-astro",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/astro/view-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/astro/view-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/astro/view-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/astro/view-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/chart-ziwei",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/ziwei/view-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/ziwei/view-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/ziwei/view-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/ziwei/view-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/chart-jyotish",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/jyotish/view-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/jyotish/view-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/jyotish/view-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/jyotish/view-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/setting-0",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/setting-1",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/setting-2",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/setting-3",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1000/setting-4",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/home",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/charts",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/oracles",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/birthdays",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/records",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/settings",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-bazi",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/bazi/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/bazi/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/bazi/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/bazi/step-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-ziwei",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/ziwei/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/ziwei/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/ziwei/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/ziwei/step-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-astro",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/astro/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/astro/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/astro/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/astro/step-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-jyotish",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/jyotish/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/jyotish/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/jyotish/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/jyotish/step-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-solar",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/solar/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/solar/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/solar/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/solar/step-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-liuyao",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/liuyao/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/liuyao/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/liuyao/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-meihua",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/meihua/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/meihua/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/meihua/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/meihua/step-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-tarot",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/tarot/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/tarot/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/tarot/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-lenormand",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/lenormand/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/lenormand/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/lenormand/step-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/input-answers",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/answers/step-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/answers/step-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/chart-bazi",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/bazi/view-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/bazi/view-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/bazi/view-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/bazi/view-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/chart-astro",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/astro/view-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/astro/view-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/astro/view-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/astro/view-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/chart-ziwei",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/ziwei/view-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/ziwei/view-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/ziwei/view-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/ziwei/view-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/chart-jyotish",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/jyotish/view-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/jyotish/view-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/jyotish/view-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/jyotish/view-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/setting-0",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/setting-1",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/setting-2",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/setting-3",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1440/setting-4",
+      "width": 1440,
+      "height": 940,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/home",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/charts",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/oracles",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/birthdays",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/records",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/settings",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-bazi",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/bazi/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/bazi/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/bazi/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/bazi/step-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-ziwei",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/ziwei/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/ziwei/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/ziwei/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/ziwei/step-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-astro",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/astro/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/astro/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/astro/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/astro/step-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-jyotish",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/jyotish/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/jyotish/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/jyotish/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/jyotish/step-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-solar",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/solar/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/solar/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/solar/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/solar/step-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-liuyao",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/liuyao/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/liuyao/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/liuyao/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-meihua",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/meihua/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/meihua/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/meihua/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/meihua/step-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-tarot",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/tarot/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/tarot/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/tarot/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-lenormand",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/lenormand/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/lenormand/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/lenormand/step-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/input-answers",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/answers/step-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/answers/step-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/chart-bazi",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/bazi/view-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/bazi/view-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/bazi/view-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/bazi/view-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/chart-astro",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/astro/view-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/astro/view-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/astro/view-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/astro/view-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/chart-ziwei",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/ziwei/view-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/ziwei/view-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/ziwei/view-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/ziwei/view-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/chart-jyotish",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/jyotish/view-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/jyotish/view-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/jyotish/view-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/jyotish/view-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/setting-0",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/setting-1",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/setting-2",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/setting-3",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "1920/setting-4",
+      "width": 1920,
+      "height": 1080,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/home",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/charts",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/oracles",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/birthdays",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/records",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/settings",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-bazi",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/bazi/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/bazi/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/bazi/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/bazi/step-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-ziwei",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/ziwei/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/ziwei/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/ziwei/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/ziwei/step-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-astro",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/astro/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/astro/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/astro/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/astro/step-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-jyotish",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/jyotish/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/jyotish/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/jyotish/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/jyotish/step-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-solar",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/solar/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/solar/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/solar/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/solar/step-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-liuyao",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/liuyao/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/liuyao/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/liuyao/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-meihua",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/meihua/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/meihua/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/meihua/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/meihua/step-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-tarot",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/tarot/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/tarot/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/tarot/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-lenormand",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/lenormand/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/lenormand/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/lenormand/step-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/input-answers",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/answers/step-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/answers/step-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/chart-bazi",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/bazi/view-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/bazi/view-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/bazi/view-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/bazi/view-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/chart-astro",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/astro/view-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/astro/view-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/astro/view-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/astro/view-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/chart-ziwei",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/ziwei/view-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/ziwei/view-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/ziwei/view-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/ziwei/view-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/chart-jyotish",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/jyotish/view-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/jyotish/view-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/jyotish/view-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/jyotish/view-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/setting-0",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/setting-1",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/setting-2",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/setting-3",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "800/setting-4",
+      "width": 800,
+      "height": 640,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "records-pagination",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "records-pagination",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "records-pagination",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "records-pagination",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "records-pagination",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "records-pagination",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "records-pagination",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    },
+    {
+      "label": "birthday-stepped-editor",
+      "width": 1000,
+      "height": 700,
+      "bodyOverflow": false,
+      "overflow": [],
+      "outside": [],
+      "workspaceScroll": 0
+    }
+  ],
+  "screens": [
+    "docs/validation/api-prompts-2026-11-09/immersive-regression/input-steps-1000.png",
+    "docs/validation/api-prompts-2026-11-09/immersive-regression/astrology-1000.png",
+    "docs/validation/api-prompts-2026-11-09/immersive-regression/settings-1000.png",
+    "docs/validation/api-prompts-2026-11-09/immersive-regression/astrology-1440.png",
+    "docs/validation/api-prompts-2026-11-09/immersive-regression/settings-1440.png",
+    "docs/validation/api-prompts-2026-11-09/immersive-regression/records-1000.png",
+    "docs/validation/api-prompts-2026-11-09/immersive-regression/birthday-editor-1000.png",
+    "docs/validation/api-prompts-2026-11-09/immersive-regression/tarot-progress-1000.png"
+  ],
+  "errors": [],
+  "nativeWebViewTest": false,
+  "ok": true
+}

@@ -39,10 +39,7 @@ def main():
         arch = manifest['architecture']
         if manifest['version'] != VERSION or arch not in {'arm64', 'x86_64'}:
             raise ValueError('Unexpected macOS version or architecture')
-        filename = manifest.get('filename', f'Mystery-{VERSION}-macos-{arch}.dmg')
-        if filename not in {f'Mystery-{VERSION}-macos-{arch}.{ext}' for ext in ('dmg', 'pkg')}:
-            raise ValueError('Unexpected macOS installer filename')
-        dmg = folder / filename
+        dmg = folder / f'Mystery-{VERSION}-macos-{arch}.dmg'
         # Recompute from the final file: notarization stapling changes the DMG hash.
         manifest.update(sha256=sha256(dmg), bytes=dmg.stat().st_size)
         items.extend([(dmg, dmg.name),

@@ -1,0 +1,182 @@
+/* Desktop layout contract: one gutter, a 4px spacing grid, and 24px chrome clearance.
+   Loaded by the desktop entry only; charts keep their own internal geometry. */
+:root {
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-10:40px;
+  --space-12:48px;
+  --desktop-gutter:32px;
+  --desktop-top:24px;
+  --desktop-footer:24px;
+  --desktop-workspace-top:var(--desktop-expanded-top,120px);
+  --desktop-workspace-bottom:104px;
+  --desktop-page-inset:40px;
+  --desktop-reading-inset:clamp(32px,4vw,64px);
+}
+@media (max-width:1200px) {
+  :root {--desktop-gutter:24px;--desktop-page-inset:32px}
+}
+body.nav-collapsed {--desktop-workspace-top:80px}
+
+.app-header {
+  top:var(--desktop-top);left:var(--desktop-gutter);right:var(--desktop-gutter);
+  min-height:72px;grid-template-columns:180px minmax(0,1fr) 200px;
+  gap:16px;padding:12px 16px;transition-property:none;
+}
+.app-header #nav-zone {min-width:0;height:auto}
+.app-header #nav {gap:4px;padding:4px;flex-wrap:wrap;justify-content:center}
+.app-header #nav button {min-height:36px;min-width:36px;padding:8px 12px;font-size:12px}
+.app-header #nav-collapse {display:grid;place-items:center;padding:8px}
+.app-header .nav-rule {height:16px;margin:10px 4px}
+.app-header .brand-mark {width:44px;height:44px;flex-basis:44px}
+.app-header .brand button {gap:12px;min-height:44px}
+.app-header .brand button>span:last-child {font-size:12px}
+.app-header .brand button small {font-size:9px;margin-top:4px}
+.app-header .app-context {gap:4px}
+.app-header .top-status,.app-header .version {font-size:10px}
+.app-header .birthday-book-button {min-height:32px;padding:4px 8px;font-size:12px;gap:8px}
+.app-header #birthday-book-label {max-width:148px}
+/* Hide the whole bar, including its hit area and keyboard destinations. */
+body.nav-collapsed .app-header {visibility:hidden;pointer-events:none}
+/* The legacy reduced-motion rule sets a duration on every element. Inherited
+   visibility must change immediately throughout the bar before restoring focus. */
+.app-header,.app-header *,.nav-recall,.nav-recall * {transition-property:none}
+.nav-recall {
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:38;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;padding:8px 16px;border-radius:12px;
+  background:#303039ed;color:var(--mist-ink);font-size:12px;transition-property:none;
+}
+.nav-recall[hidden] {display:none}
+.nav-recall:hover {background:#45454fed}
+.focus-mode .nav-recall {visibility:hidden;pointer-events:none}
+
+.workspace,body.natal-immersive .workspace {
+  top:var(--desktop-workspace-top);bottom:var(--desktop-workspace-bottom);
+  left:var(--desktop-gutter);right:var(--desktop-gutter);
+  transition:opacity .16s,filter .16s;
+}
+/* Immersive stages fill the scene; their controls still respect the same safe area. */
+body.ritual-immersive .workspace,body.birthday-atlas-open #workspace {inset:0}
+body.ritual-immersive .ritual-panel {height:100%}
+#workspace:has(>.page-shell) {scroll-padding-block:32px;scrollbar-gutter:stable both-edges}
+.page-shell {padding:32px var(--desktop-page-inset) 48px}
+.page-heading {gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.page-heading .page-title {margin-bottom:0}
+.page-heading .back-link {margin:0;padding:8px 12px;font-size:12px}
+.page-heading>.toolbar,.result-header>.toolbar {gap:8px}
+.toolbar .primary,.toolbar .secondary {min-height:36px}
+.space-layout {gap:24px;grid-template-columns:320px minmax(0,1fr)}
+.input-panel,.result-panel,.result-empty,.settings-grid>div {min-width:0}
+.input-panel {padding:24px 24px 32px;transform:none;scrollbar-gutter:stable}
+.result-panel {transform:none;scrollbar-gutter:stable}
+.input-panel>.back-link {margin-bottom:24px;font-size:12px}
+.input-panel .fields,.modal .fields {gap:16px;margin-block:24px}
+.field-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field-row>label,.fields>label {min-width:0}
+.fields .field-row {align-items:start}
+.input-panel input,.settings-grid input,.modal input {min-width:0}
+.input-panel p.subtle {font-size:13px!important}
+.check {min-height:36px;gap:12px}
+.settings-grid {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:32px}
+.setting-block {margin-bottom:40px}
+.setting-block .fields {gap:16px;margin-block:24px}
+.setting-block h3 {margin-bottom:16px}
+.setting-block p:last-child {margin-bottom:0}
+.module-list {gap:8px}
+.module-option {grid-template-columns:40px 180px minmax(0,1fr) 24px;gap:24px;padding:24px 16px}
+.module-option:hover {translate:none}
+.record-row {gap:16px;padding-block:24px}
+.record-row .record-open {min-height:36px}
+.result-header {padding:24px 32px;align-items:center;flex-wrap:wrap;gap:16px}
+.result-tabs {gap:24px;padding-inline:32px}
+.result-tabs button {min-height:44px;padding-block:12px;font-size:13px}
+.result-body {padding:24px 32px 40px}
+body.natal-immersive .result-header {padding:24px var(--desktop-reading-inset)}
+body.natal-immersive .result-tabs {padding-inline:var(--desktop-reading-inset)}
+body.natal-immersive .natal-layout .result-body {padding:24px var(--desktop-reading-inset) 40px}
+body.natal-immersive .natal-layout>.input-panel {width:320px}
+body.natal-immersive .natal-edge {left:calc(-1 * var(--desktop-gutter))}
+
+.app-footer {
+  left:var(--desktop-gutter);right:var(--desktop-gutter);bottom:var(--desktop-footer);height:56px;
+}
+.app-footer .music-root {width:384px;max-width:calc(100vw - 400px);margin:0}
+.app-footer .music-dock {height:56px}
+.app-footer .return-nebula {bottom:8px;min-height:40px;padding:8px 16px;font-size:12px}
+.app-footer .music-panel {bottom:72px;max-height:calc(100dvh - 208px);overflow:auto}
+.home-bottom {left:var(--desktop-gutter);right:var(--desktop-gutter);bottom:var(--desktop-workspace-bottom)}
+.home-heading {top:max(17%,calc(var(--desktop-workspace-top) + 24px))}
+.home-bottom .coordinate,.home-bottom .gesture {font-size:12px}
+.home-bottom .gesture {gap:16px}
+.birthday-reminders,#toast {right:var(--desktop-gutter);bottom:var(--desktop-workspace-bottom)}
+#toast {font-size:13px;padding:12px 16px}
+.birthday-reminders .reminder-panel {padding:24px}
+.reminder-panel #reminder-close {width:32px;height:32px}
+
+.atlas-heading {left:var(--desktop-gutter)!important;top:var(--desktop-workspace-top)!important}
+.atlas-heading p {font-size:13px}
+.atlas-toolbar {top:var(--desktop-workspace-top)!important;right:var(--desktop-gutter)!important;padding:8px;gap:8px}
+.atlas-toolbar .primary,.atlas-toolbar .secondary {min-height:36px;padding:8px 12px;font-size:12px}
+.atlas-filter-panel {right:var(--desktop-gutter);top:calc(var(--desktop-workspace-top) + 68px);padding:24px;max-height:calc(100dvh - var(--desktop-workspace-top) - var(--desktop-workspace-bottom) - 68px);overflow:auto}
+.atlas-drawer {left:var(--desktop-gutter);top:var(--desktop-workspace-top);bottom:var(--desktop-workspace-bottom);padding:24px}
+.atlas-legend {left:var(--desktop-gutter)!important;bottom:var(--desktop-workspace-bottom)!important;padding:8px 12px;gap:16px!important}
+.atlas-attribution {right:var(--desktop-gutter);bottom:var(--desktop-workspace-bottom)}
+body.ritual-immersive .oracle-layout>.input-panel {
+  left:var(--desktop-gutter);top:var(--desktop-workspace-top);bottom:var(--desktop-workspace-bottom);width:320px;
+}
+body.ritual-immersive .ritual-heading {left:var(--desktop-gutter);top:var(--desktop-workspace-top);right:240px}
+body.ritual-immersive .candle-table .ritual-heading {padding-right:0}
+.ritual-heading h2 {text-wrap:balance}
+body.ritual-immersive .ritual-reset {top:var(--desktop-workspace-top);right:var(--desktop-gutter);min-height:36px}
+body.ritual-immersive .ritual-camera-tools {top:calc(var(--desktop-workspace-top) + 48px);right:var(--desktop-gutter);gap:8px}
+body.ritual-immersive #workspace .ritual-footer {left:var(--desktop-gutter);right:var(--desktop-gutter);bottom:var(--desktop-workspace-bottom);gap:16px}
+body.ritual-immersive #workspace .ritual-view-hint {left:var(--desktop-gutter);bottom:calc(var(--desktop-workspace-bottom) + 56px)}
+body.ritual-immersive .ritual-picks {right:var(--desktop-gutter);bottom:calc(var(--desktop-workspace-bottom) + 88px)}
+
+.modal {padding:32px;max-height:calc(100dvh - 64px);scroll-padding-block:24px;scrollbar-gutter:stable}
+.modal>.toolbar {gap:12px;margin-top:24px}
+.birth-editor-modal>.toolbar {bottom:-32px;margin-bottom:-32px;padding-block:16px 24px}
+.birth-editor-modal .birth-location-grid {gap:24px}
+.editor-section {margin:24px 0}
+.editor-section-title {gap:12px;margin-bottom:16px}
+.place-map-tabs {gap:8px;margin-bottom:8px}
+.place-map-tabs button,.place-quick-cities .secondary {min-height:32px;font-size:12px}
+.person-color-options [data-person-color] {width:28px;height:28px;min-width:28px}
+/* A duration on '*' otherwise creates implicit layout/visibility transitions
+   even on elements with no transition of their own. */
+body.reduced *,body.reduced *::before,body.reduced *::after {transition-property:none!important}
+
+@media (max-width:1200px) {
+  .app-header {grid-template-columns:144px minmax(0,1fr) 184px;gap:8px;padding-inline:12px}
+  .app-header #nav button {padding-inline:8px}
+  .app-header .brand-mark {width:40px;height:40px;flex-basis:40px}
+  .app-header .brand button {gap:8px}
+  .app-header .brand button>span:last-child {font-size:11px}
+  .app-header .birthday-book-button {font-size:11px}
+  .space-layout {grid-template-columns:296px minmax(0,1fr);gap:24px}
+  .settings-grid {column-gap:32px}
+  .module-option {grid-template-columns:32px 160px minmax(0,1fr) 24px;gap:16px}
+  .atlas-heading {max-width:280px}
+}
+/* At browser zoom levels that reduce the CSS viewport, keep every control reachable. */
+@media (max-width:900px) {
+  .app-header {grid-template-columns:112px minmax(0,1fr);min-height:72px}
+  .app-context {display:none}
+  .app-header .brand-mark {width:32px;height:32px;flex-basis:32px}
+  .app-header .brand button>span:last-child {font-size:9px}
+  .app-header #nav button {padding-inline:6px}
+  .settings-grid {grid-template-columns:minmax(0,1fr)}
+  .space-layout {grid-template-columns:minmax(0,1fr);height:auto;min-height:100%}
+  .workspace:not(:has(>.birthday-atlas)) {overflow:auto}
+  .input-panel,.result-panel {max-height:none;height:auto}
+  .app-footer .music-root {max-width:calc(100vw - 240px)}
+  .atlas-heading {display:none}
+  .atlas-toolbar {left:var(--desktop-gutter);justify-content:flex-end}
+}
+
+#nav #pin-nav {display:inline-flex;align-items:center;gap:4px}
+#nav #pin-nav[aria-pressed=true] {background:#c8ae7926;box-shadow:inset 0 0 0 1px #c8ae7952;color:var(--gold)}

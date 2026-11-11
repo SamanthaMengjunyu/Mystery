@@ -177,11 +177,11 @@ export function mountNatalInteractions(root,record){
     const r=record.result;
     const html=record.module==='bazi'?baziDetail(r,key):record.module==='astro'?astroDetail(r,key):record.module==='ziwei'?ziweiDetail(r,Number(key.split(':')[1])):jyotishDetail(r,key,varga);
     if(detail&&html){detail.innerHTML=html;root.querySelectorAll('[data-natal-select]').forEach(b=>{b.classList.toggle('is-selected',b.dataset.natalSelect===key);b.setAttribute('aria-pressed',String(b.dataset.natalSelect===key));});}
-    if(detail&&html)detail.scrollIntoView({block:'nearest',behavior:document.body.classList.contains('reduced')?'instant':'smooth'});
+    if(detail&&html&&root.dataset.disclosure!=='natal')detail.scrollIntoView({block:'nearest',behavior:document.body.classList.contains('reduced')?'instant':'smooth'});
   };
   root.onclick=e=>{
     const control=e.target.closest('[data-natal-select]');if(control)select(control.dataset.natalSelect);
-    const jump=e.target.closest('[data-natal-jump]');if(jump)root.querySelector('#'+jump.dataset.natalJump)?.scrollIntoView({behavior:document.body.classList.contains('reduced')?'instant':'smooth',block:'start'});
+    const jump=e.target.closest('[data-natal-jump]');if(jump){if(root.dataset.disclosure==='natal')root.dispatchEvent(new CustomEvent('mystery-natal-view',{detail:{target:jump.dataset.natalJump}}));else root.querySelector('#'+jump.dataset.natalJump)?.scrollIntoView({behavior:document.body.classList.contains('reduced')?'instant':'smooth',block:'start'});}
     const tab=e.target.closest('[data-natal-varga]');if(tab){varga=tab.dataset.natalVarga;root.querySelectorAll('[data-natal-varga]').forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));root.querySelector('[data-natal-varga-chart]').innerHTML=southIndian(record.result,varga);select('rashi:'+record.result[varga].lagna.sign_idx);}
   };
   root.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-natal-select]')){e.preventDefault();select(e.target.dataset.natalSelect);}};

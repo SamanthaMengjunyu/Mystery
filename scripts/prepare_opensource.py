@@ -24,8 +24,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "output" / f"Mystery-{VERSION}-opensource")
     parser.add_argument("--zip", action="store_true", help="Also create a transport ZIP next to the handoff folder")
+    parser.add_argument("--repository-name", default="repository", help="Repository path inside the output")
+    parser.add_argument("--release-name", default="release-assets", help="Release path inside the output")
+    parser.add_argument("--include-portable", action="store_true", help="Include the verified portable Windows EXE")
     args = parser.parse_args()
     target = args.output.resolve()
+    repo = (target / args.repository_name).resolve()
+    ref = (target / args.release_name).resolve()
+    if (not repo.is_relative_to(target) or not ref.is_relative_to(target)
+            or repo == target or ref == target or repo == ref
+            or repo.is_relative_to(ref) or ref.is_relative_to(repo)):
+        raise SystemExit('Repository and release paths must be separate directories inside the output.')
     if target.exists():
         raise SystemExit("Output already exists; choose a new --output to preserve earlier handoffs.")
     zip_path = target.with_name(target.name + ".zip")
@@ -80,18 +89,20 @@ def main():
                 if any(re.search(pattern, archive.read(info)) for pattern in patterns):
                     raise SystemExit(f"Potential credential in corresponding source: {info.filename}")
     target.mkdir(parents=True)
-    repo = target / "repository"
-    repo.mkdir()
+    repo.mkdir(parents=True)
     for path in files:
         dest = repo / path.relative_to(ROOT)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, dest)
-    ref = target / "release-assets"
-    ref.mkdir()
+    ref.mkdir(parents=True)
     # The installer already embeds the Windows EXE; do not duplicate that 66 MB file.
-    for path in (release / installer["filename"], release / "build-manifest.json",
+    attachments = [release / installer["filename"], release / "build-manifest.json",
                  release / "installer-manifest.json", corresponding, upstream,
-                 release / "sources/source-manifest.json", release / 'validation-windows.json'):
+                 release / "sources/source-manifest.json", release / 'validation-windows.json',
+                 release / '使用说明.md']
+    if args.include_portable:
+        attachments.append(release / build['filename'])
+    for path in attachments:
         shutil.copy2(path, ref / path.name)
     with zipfile.ZipFile(ref / f'Mystery-{VERSION}-windows-licenses.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         for path in sorted((release / 'licenses').rglob('*')):
@@ -107,7 +118,7 @@ def main():
         "prepared_at_utc": datetime.now(timezone.utc).isoformat(),
         "credential_scan": "No matches for known private-key and token patterns; not a guarantee of absence.",
         "macos_validation": "Not built or run on macOS; see repository/docs/MACOS_BUILD.md.",
-        "windows_release": "Rebuilt 0.11.1 with current frosted silver UI, license and corresponding source.",
+        "windows_release": f"Rebuilt {VERSION} Windows desktop with current source and verified installer.",
         "repository_source": "Matches Windows corresponding source ZIP file for file.",
         "project_license": "AGPL-3.0-only",
         "copyright_holder": "SaSa (SamanthaMengjunyu)",

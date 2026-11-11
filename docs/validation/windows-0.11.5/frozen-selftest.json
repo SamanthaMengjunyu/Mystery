@@ -1,0 +1,60 @@
+{
+  "bazi": {
+    "ok": true,
+    "id": "6786d2e2f9dc38201c1b34b5"
+  },
+  "ziwei": {
+    "ok": true,
+    "id": "a9575282060a73123070e3ee"
+  },
+  "astro": {
+    "ok": true,
+    "id": "4f98682f9b7c23694298253f"
+  },
+  "jyotish": {
+    "ok": true,
+    "id": "3210266aeb2ba2cb18d9126f"
+  },
+  "liuyao": {
+    "ok": true,
+    "id": "093cdf37d5cba5333f8175f1"
+  },
+  "meihua": {
+    "ok": true,
+    "id": "8b27896b97c0a9287af1853c"
+  },
+  "tarot": {
+    "ok": true,
+    "id": "29acc143a3d02260ce074a96"
+  },
+  "lenormand": {
+    "ok": true,
+    "id": "c7cdddf4d09ce64ee7d3dfc3"
+  },
+  "answers": {
+    "ok": true,
+    "id": "7bb637e187c99231d4530b9d"
+  },
+  "solar": {
+    "ok": true,
+    "id": "9ff413f18dd32b525774892a"
+  },
+  "birthday_book": {
+    "ok": true,
+    "create_update_search_delete_persist": true
+  },
+  "rituals": {
+    "ok": true,
+    "staged_results_and_replay": true
+  },
+  "geography": {
+    "ok": true,
+    "offline_search_and_geographic_timezone": true,
+    "named_map_candidates": true
+  },
+  "ambient": {
+    "ok": true,
+    "local_audio_library_and_ranges": true,
+    "notes_and_residence_reminders": true
+  }
+}

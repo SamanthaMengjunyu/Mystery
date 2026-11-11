@@ -1,0 +1,426 @@
+/* The desktop is a scene with bounded task surfaces, not a document feed.
+   Long reference material remains available inside deliberately opened views. */
+:root {
+  --silver-glass:linear-gradient(125deg,#8e91a524,#33384b12),#111520c9;
+  --mist:linear-gradient(120deg,#8c8b9f20,#44495c13),#10141ec9;
+  --surface-input:#060b153d;
+  --surface-well:#c9c7e009;
+  --desktop-gold:#e4c698;
+  --desktop-quiet:#aab0c0;
+  --desktop-ease:cubic-bezier(.23,1,.32,1);
+  --desktop-drawer:cubic-bezier(.32,.72,0,1);
+}
+.desktop-experience [hidden] {display:none!important}
+.desktop-experience .app-header {min-height:64px;padding:8px 16px;background:var(--mist)}
+.desktop-experience .app-header #nav button {font-size:13px}
+.desktop-experience .app-header #nav button.active {
+  background:linear-gradient(135deg,#d5c6af26,#ac9a7c14);color:#f3e1c4;box-shadow:none;
+}
+.desktop-experience .primary {
+  background:linear-gradient(130deg,#e7d4b3,#c9ac80);color:#272522;letter-spacing:.5px;font-size:13px;
+}
+.desktop-experience .secondary {font-size:12px;letter-spacing:0}
+.desktop-experience .app-footer .music-dock {background:var(--mist);height:56px}
+.desktop-experience .music-now b {font-size:12px}
+.desktop-experience .music-now small {font-size:10px}
+.desktop-experience .scroll-invitation {gap:12px;bottom:calc(var(--desktop-workspace-bottom) + 56px)}
+.explore-orbit {display:grid;place-items:center;color:#d8c9af}
+.desktop-experience .scroll-chevron {display:none}
+.desktop-experience .scroll-invitation .scroll-title {font-size:14px;letter-spacing:3px}
+.desktop-experience .scroll-invitation small {font-size:11px;color:#b0b4c4}
+.desktop-experience .scroll-invitation {
+  transition:opacity .85s ease,transform .85s var(--desktop-ease),visibility 0s;
+}
+.desktop-experience #wheel-direction,.desktop-experience .wheel-hint-separator {
+  transition:opacity .85s ease,visibility 0s;
+}
+.desktop-experience #home:not(.hint-ready) .scroll-invitation,
+.desktop-experience #home.hint-expired .scroll-invitation {
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,8px);
+}
+.desktop-experience #home.hint-expired .scroll-invitation {transition-delay:0s,0s,.85s}
+.desktop-experience #home:not(.hint-ready) #wheel-direction,
+.desktop-experience #home:not(.hint-ready) .wheel-hint-separator,
+.desktop-experience #home.hint-expired #wheel-direction,
+.desktop-experience #home.hint-expired .wheel-hint-separator {opacity:0;visibility:hidden}
+.desktop-experience #home.hint-expired #wheel-direction,
+.desktop-experience #home.hint-expired .wheel-hint-separator {transition-delay:0s,.85s}
+body.desktop-experience.reduced .scroll-invitation,
+body.desktop-experience.reduced #wheel-direction,
+body.desktop-experience.reduced .wheel-hint-separator {transition:none!important}
+@media (prefers-reduced-motion:reduce) {
+  .desktop-experience .scroll-invitation,.desktop-experience #wheel-direction,
+  .desktop-experience .wheel-hint-separator {transition:none!important}
+}
+.desktop-experience #workspace,
+.desktop-experience #workspace:has(>.page-shell) {
+  overflow:hidden;scrollbar-gutter:auto;mask-image:none;
+}
+.desktop-experience #workspace:has(>.page-shell) {max-width:1200px}
+.desktop-experience .page-shell {
+  height:100%;min-height:0;max-width:none;overflow:hidden;display:flex;flex-direction:column;
+  padding:28px 32px;animation:none;background:none;
+}
+.desktop-experience .page-heading {flex:none;margin-bottom:20px;gap:12px}
+.desktop-experience .page-title {font-size:26px;letter-spacing:3px}
+.desktop-experience .page-heading .section-kicker {font-size:9px;margin-bottom:8px}
+.desktop-experience .page-shell>p.subtle {margin-bottom:16px;font-size:13px}
+.desktop-experience .page-shell .module-list {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);
+  gap:12px;min-height:0;flex:1;
+}
+.desktop-experience .module-option {
+  display:grid;grid-template-columns:36px minmax(0,1fr) 20px;grid-template-rows:auto auto;
+  gap:4px 16px;padding:18px 20px;border-radius:14px;background:#b1b4d008;
+  transition:background 140ms,color 140ms;
+}
+.desktop-experience .module-option:hover {background:#d2c2a516}
+.desktop-experience .module-option .module-symbol {grid-row:1/3;color:#d0bd9d;align-self:center}
+.desktop-experience .module-option>p {grid-column:2;grid-row:2;font-size:12px;line-height:1.6}
+.desktop-experience .module-option>span:last-child {grid-column:3;grid-row:1/3;align-self:center;display:block;color:#c9c3ba}
+.desktop-experience .module-option strong {font-size:21px;letter-spacing:2px}
+.desktop-experience .module-option small {font-size:9px;margin-top:4px}
+
+/* Settings: one selected category with its own optional advanced disclosure. */
+.desktop-experience .settings-disclosure {
+  display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:32px;flex:1;min-height:0;
+}
+.settings-rail {display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.settings-rail button {display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:10px;color:#acb1c1;font-size:14px;min-height:48px}
+.settings-rail button>span {font:10px Consolas,monospace;color:#8e8d9b}
+.settings-rail button[aria-selected=true] {background:#d7c5a41a;color:#efdbb9}
+.settings-stage {height:100%;min-width:0;min-height:0;overflow:hidden;padding-inline:4px}
+.desktop-experience .settings-stage .setting-block {
+  height:100%;margin:0;padding:4px 12px 8px 0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+}
+.desktop-experience .settings-stage .setting-block h3 {font-size:19px;margin:0 0 12px}
+.desktop-experience .settings-stage p.subtle {max-width:72ch;line-height:1.75;font-size:13px}
+.desktop-experience .settings-stage .fields {gap:16px;margin:16px 0;max-width:680px}
+.desktop-experience .settings-stage input,.desktop-experience .settings-stage .select-trigger {min-height:42px;padding-block:10px;font-size:14px}
+.desktop-experience .settings-stage input[type=checkbox] {min-height:0}
+.settings-advanced {margin:8px 0 12px;max-width:680px}
+.settings-advanced>summary {font-size:12px;color:#c6b9a5;padding:8px 0}
+.desktop-experience #ai-settings>.toolbar {position:sticky;bottom:0;padding:12px 0;background:#181e2bf2;max-width:680px}
+
+/* A visible set of records at a time. The full library is searchable. */
+.desktop-experience #records-content {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;min-height:0;flex:1}
+.desktop-experience #records-content>.field-row {margin:0 0 16px!important;gap:16px}
+.desktop-experience #record-count {font-size:12px;margin:0 0 12px}
+.desktop-experience #record-list {min-height:0;overflow:hidden}
+.desktop-experience .record-row {height:72px;min-height:0;padding:12px 16px;gap:16px;margin-bottom:8px;border:0;border-radius:12px;background:#c0c1dc09;grid-template-columns:100px minmax(0,1fr) 160px 48px}
+.desktop-experience .record-row:hover {background:#d6d0c013}
+.desktop-experience .record-row .badge {font-size:12px;color:var(--desktop-gold)}
+.desktop-experience .record-row h3 {margin:0 0 4px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desktop-experience .record-row .record-open {min-width:0}
+.desktop-experience .record-row small {font-size:11px}
+.record-pager {min-height:40px;display:flex;gap:8px;align-items:center;padding-top:8px}
+.record-pager>span {margin-right:auto;color:#aeb3c2;font-size:12px;font-variant-numeric:tabular-nums}
+.record-pager button {min-height:32px;padding:7px 12px}
+.desktop-experience #record-list>.result-empty {height:100%;min-height:0!important}
+
+/* Inputs reveal short groups. Validation can bring any required field forward. */
+.desktop-experience .space-layout {display:grid;animation:none}
+.desktop-experience .input-panel {
+  display:flex;flex-direction:column;overflow:hidden;padding:20px;height:100%;max-height:100%;margin:0;
+  scrollbar-gutter:auto;background:var(--silver-glass);
+}
+.input-heading {flex:none;position:relative}
+.desktop-experience .input-heading .back-link {font-size:11px;min-height:28px;margin:0 0 8px;padding:0}
+.desktop-experience .input-heading>.section-kicker,.desktop-experience .input-heading>p {display:none}
+.desktop-experience .input-heading>h2 {font-size:25px;margin:0 0 16px;letter-spacing:3px}
+.desktop-experience .input-heading>.natal-close-sidebar,.desktop-experience .input-heading>.ritual-close-sidebar {position:absolute;right:0;top:0;margin:0;padding:4px;font-size:11px;min-height:28px}
+.desktop-experience #calculation-form {display:flex;flex-direction:column;flex:1;min-height:0;gap:8px}
+.desktop-experience #calculation-fields {display:flex;flex-direction:column;flex:1;min-height:0}
+.input-steps {display:flex;gap:4px;flex:none;margin-bottom:12px}
+.input-steps button {flex:1;min-width:0;padding:8px 4px;border-radius:8px;min-height:32px;color:#9ea7ba;font-size:11px;white-space:nowrap}
+.input-steps button[aria-selected=true] {background:#cbb6941c;color:#ecd4ae}
+.input-step-body {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:12px}
+.desktop-experience .input-step.fields {display:flex;flex-direction:column;gap:14px;margin:0;padding:2px 4px 12px}
+.desktop-experience .input-step input:not([type=checkbox]),.desktop-experience .input-step .select-trigger {padding:10px 12px;min-height:40px;font-size:14px}
+.desktop-experience .input-step label {font-size:12px}
+.desktop-experience .input-step .birth-picker {padding:12px;margin:0}
+.desktop-experience .input-step .birth-picker .toolbar {margin-top:8px;gap:6px}
+.desktop-experience .input-step .birth-picker .muted-button {min-height:24px;font-size:10px;padding:2px 0}
+.input-step-actions {display:flex;gap:8px;justify-content:space-between;flex:none}
+.input-step-actions button {font-size:11px;min-height:30px;padding:6px 10px}
+.desktop-experience #calculate {min-height:40px;padding:10px 16px;flex:none;font-size:13px}
+.desktop-experience #calculation-error {flex:none;font-size:12px;margin:0}
+.input-notes {flex:none;position:relative;margin:8px 0 0}
+.input-notes>summary {font-size:11px;padding:4px 0}
+.input-notes>p {position:absolute;bottom:28px;left:0;right:0;z-index:10;padding:16px;margin:0!important;background:#1b2233f7;border-radius:10px;box-shadow:0 8px 32px #0004;font-size:12px!important}
+.desktop-experience .result-empty {min-height:0;height:100%;background:radial-gradient(ellipse,#b3b5cb08,transparent 70%)}
+.desktop-experience .ritual-panel {min-height:0;height:100%}
+
+/* The complete chart and its current reading share the first viewport. */
+.desktop-experience .result-panel {
+  display:flex;flex-direction:column;overflow:hidden;padding-bottom:0;scrollbar-gutter:auto;background:var(--silver-glass);
+}
+.desktop-experience .result-header,body.desktop-experience.natal-immersive .result-header {flex:none;padding:12px 28px;min-height:64px;background:#c2c3d005;gap:12px;align-items:center}
+.desktop-experience .result-header .section-kicker {display:none}
+.desktop-experience .result-header h2,body.desktop-experience.natal-immersive .result-header h2 {font-size:18px;line-height:1.5;margin:0 0 3px;letter-spacing:1px}
+.desktop-experience .result-meta {font-size:11px;color:#a6acbb}
+.desktop-experience .result-header .secondary {font-size:12px;min-height:34px;padding:8px 12px}
+.desktop-experience .result-tabs,body.desktop-experience.natal-immersive .result-tabs {flex:none;position:static;padding:0 28px;gap:24px;background:#c6c8d007;backdrop-filter:none;overflow:auto;min-height:40px}
+.desktop-experience .result-tabs button {font-size:13px;min-height:40px;padding:10px 0}
+.desktop-experience .result-tabs button.active {color:#efdbb5;border-color:#d2b785}
+.desktop-experience .result-body,body.desktop-experience.natal-immersive .natal-layout .result-body {
+  flex:1;min-height:0;padding:16px 28px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+}
+.desktop-experience .result-body[data-disclosure=natal] {overflow:hidden;scrollbar-gutter:auto}
+.desktop-experience .natal-experience {height:100%;max-width:none;display:flex;flex-direction:column;margin:0;min-height:0;line-height:1.65}
+.desktop-experience .natal-intro,body.desktop-experience.natal-immersive .natal-intro {flex:none;padding:0;margin:0 0 8px}
+.desktop-experience .natal-intro>.section-kicker {display:none}
+.desktop-experience .natal-intro h2,body.desktop-experience.natal-immersive .natal-intro h2 {font:400 24px/1.35 STSong,SimSun,serif;letter-spacing:2px;margin:0 0 4px;color:#ede2d2}
+.desktop-experience .natal-intro>p,body.desktop-experience.natal-immersive .natal-intro>p {font-size:12px;line-height:1.65;margin:0;color:#afb3c0}
+.desktop-experience .natal-guide,body.desktop-experience.natal-immersive .natal-guide {flex:none;display:flex;gap:8px;padding:0;margin:0 0 8px;border:0}
+.desktop-experience .natal-guide button {flex:0 1 auto;min-height:32px;padding:7px 12px;font-size:12px;gap:8px;background:none;border-radius:8px;border:0;white-space:nowrap}
+.desktop-experience .natal-guide button small {font-size:9px}
+.desktop-experience .natal-guide button[aria-selected=true] {color:#efdcba;background:#d6c4a51a}
+.desktop-experience .natal-guide button:last-child {margin-left:auto;color:#b3b5c2}
+.natal-stage {position:relative;flex:1;min-height:0;overflow:hidden}
+.natal-stage>section {height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 4px 4px 0;scrollbar-gutter:stable}
+.natal-stage>section:focus-visible {outline-offset:-2px}
+.desktop-experience .natal-stage>#natal-core {overflow:hidden;padding:0;scrollbar-gutter:auto}
+.desktop-experience .natal-hero,body.desktop-experience.natal-immersive .natal-hero {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:stretch;margin:0;height:100%;min-height:0}
+.desktop-experience .natal-art {display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:0;height:100%;max-width:none;width:100%;margin:0;padding:0;background:radial-gradient(ellipse,#ae9fae0b,transparent 68%)}
+.desktop-experience .natal-art>[data-astro-wheel],.desktop-experience .natal-art>[data-natal-varga-chart] {height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.desktop-experience .natal-art svg,body.desktop-experience.natal-immersive .natal-art svg {display:block;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;transform:none}
+.desktop-experience .natal-wheel-controls {font-size:10px;gap:12px;margin:6px 0 0;min-height:24px;flex-wrap:wrap}
+.desktop-experience .natal-wheel-controls label {font-size:11px}
+.desktop-experience .natal-art .natal-caption {margin:4px 0 0!important;font-size:10px!important;line-height:1.5!important}
+.desktop-experience .natal-reading {height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:4px 0 0;gap:8px}
+.desktop-experience .natal-reading-label {font-size:12px;letter-spacing:1px;color:#c9c0b3;flex:none}
+.desktop-experience .natal-big-three,body.desktop-experience.natal-immersive .natal-big-three {display:grid;grid-template-columns:1fr;gap:4px;margin:0;flex:none}
+.desktop-experience .natal-big-three>button {padding:10px 8px;min-height:64px;gap:16px;align-items:center;border-radius:10px}
+.desktop-experience .natal-big-three>button:hover,.desktop-experience .natal-big-three>button.is-selected {background:#d8c9b00d}
+.desktop-experience .natal-big-three button>span {font-size:30px;width:44px;color:#d9bc8d}
+.desktop-experience .natal-big-three small {font-size:11px}
+.desktop-experience .natal-big-three b {font:400 23px/1.4 STSong,SimSun,serif;color:#eee0ca;letter-spacing:2px;margin:0}
+.desktop-experience .natal-big-three button>div {display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.desktop-experience .natal-big-three button>div>p {grid-column:1/-1}
+.desktop-experience .natal-big-three p {font-size:11px;margin:2px 0 0;line-height:1.6;color:#b9b9c4}
+.desktop-experience .natal-reading>.natal-caption {display:none}
+.desktop-experience .natal-reading>h3 {font-size:22px;margin:0}
+.desktop-experience .natal-reading>h3 em {font-size:32px}
+.desktop-experience .natal-reading>p {font-size:12px;line-height:1.7;margin:0}
+.desktop-experience .natal-facts {gap:12px;margin:8px 0;flex:none}
+.desktop-experience .natal-fact {padding:0}
+.desktop-experience .natal-fact>b {font-size:15px;margin:4px 0}
+.desktop-experience .natal-reading .natal-fact>p {display:none}
+.desktop-experience .natal-reading .natal-bars {margin:0}
+.desktop-experience .natal-bars>div {margin:6px 0}
+.desktop-experience .natal-selection {
+  margin:8px 0 0;padding:14px 16px;min-height:100px;background:#c4ac860a;border-radius:10px;overflow:auto;flex:1;
+}
+.desktop-experience .natal-selection>small {font-size:10px;color:#b6a58a}
+.desktop-experience .natal-selection h4 {font:400 20px/1.45 STSong,SimSun,serif;margin:5px 0 8px;color:#e4c99f}
+.desktop-experience .natal-selection p {font-size:12px;line-height:1.75;margin:4px 0;color:#c8c8cf}
+.natal-reading-well {display:flex;flex-direction:column;flex:1;min-height:76px;overflow:hidden}
+.desktop-experience .natal-reading-well .natal-selection {min-height:0;margin:0;overflow:hidden;padding:12px 16px;flex:1}
+.desktop-experience .natal-reading-well .natal-selection p {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.natal-expand-reading {flex:none;align-self:flex-start;font-size:11px;min-height:28px;padding:4px 0;color:#d3bb98}
+.natal-expanded-reading h4 {font-size:22px;font-weight:400;line-height:1.5;color:#e4c99f;margin:8px 0 16px}
+.natal-expanded-reading p {font-size:14px;line-height:1.9}
+.natal-expanded-reading small {color:#c6b392;font-size:12px}
+.natal-context-notes {margin-bottom:24px}
+.desktop-experience .natal-context>.natal-reading-well {margin:0;width:100%}
+.desktop-experience .natal-section-title {margin:4px 0 20px}
+.natal-inline-detail {position:sticky;bottom:0;background:#1b2233f7;padding:16px;border-radius:12px;box-shadow:0 -12px 24px #10151c80}
+.natal-inline-detail h4 {font-size:16px;color:#e4c99f;margin:4px 0 8px}
+.natal-inline-detail p {font-size:13px;line-height:1.7;margin:0}
+.natal-core-with-context {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}
+.natal-context {min-height:0;overflow:hidden;display:flex}
+.natal-context>.natal-selection {margin:0;min-height:0;width:100%}
+.desktop-experience .natal-palaces {height:100%;min-height:0;gap:6px;grid-template-rows:repeat(4,minmax(0,1fr));margin:0}
+.desktop-experience .natal-palace {min-height:0;padding:10px;overflow:hidden;border-radius:10px;background:#b6b7cd08}
+.desktop-experience .natal-palace h4 {font-size:14px;margin:4px 0}
+.desktop-experience .palace-stars {font-size:11px;margin:0;gap:4px}
+.desktop-experience .natal-palace>small {display:none}
+.desktop-experience .palace-age {font-size:9px}
+.desktop-experience .natal-palace-center>h3 {font-size:22px;margin:8px 0}
+.desktop-experience .palace-constellation {font-size:40px}
+.desktop-experience .natal-palace-center>span {display:none}
+.desktop-experience .natal-jyotish .natal-art {grid-template-rows:auto minmax(0,1fr) auto}
+.desktop-experience .natal-varga-tabs {margin:0 0 8px;gap:8px}
+.desktop-experience .natal-varga-tabs button {padding:6px 12px;font-size:12px}
+.desktop-experience .natal-rashi {height:100%;min-height:0;width:100%;max-width:600px;grid-template-rows:repeat(4,minmax(0,1fr))}
+.desktop-experience .natal-rashi>button {min-height:0;padding:8px;overflow:hidden;background:#b6b7cd08;border-radius:8px}
+.desktop-experience .natal-rashi>button>div {font-size:11px;gap:3px}
+.desktop-experience .rashi-center>span {font-size:30px}
+.desktop-experience .rashi-center h3 {font-size:22px;margin:4px 0}
+.desktop-experience .natal-pillars {min-height:0;margin:0 0 20px}
+.desktop-experience .natal-pillar {padding:20px 8px;background:#b6b7cd08;border-radius:12px}
+
+/* Anchored drawers stay spatially connected; motion only touches transform/opacity. */
+body.desktop-experience.natal-immersive .natal-layout>.input-panel,
+body.desktop-experience.ritual-immersive .oracle-layout>.input-panel {
+  background:linear-gradient(130deg,#32344350,#141c2be8),#101623e8;
+  transition:transform 240ms var(--desktop-drawer),opacity 180ms var(--desktop-ease),visibility 240ms;
+}
+.desktop-experience .atlas-drawer {width:248px;top:calc(var(--desktop-workspace-top) + 112px);padding:20px;background:var(--silver-glass);transition:transform 240ms var(--desktop-drawer)}
+.desktop-experience .atlas-drawer-heading {margin-bottom:16px}
+.desktop-experience .atlas-drawer-heading h2 {font-size:21px}
+.desktop-experience .atlas-heading {max-width:380px!important}
+.desktop-experience .atlas-person {padding:16px 0}
+.desktop-experience .atlas-person>.toolbar {display:none}
+.desktop-experience .atlas-person:focus-within>.toolbar,.desktop-experience .atlas-person:hover>.toolbar {display:grid}
+.desktop-experience .atlas-heading h2 {font-size:24px;letter-spacing:2px;line-height:1.4}
+.desktop-experience .atlas-toolbar,.desktop-experience .atlas-legend {background:var(--mist)}
+.desktop-experience .birthday-atlas.drawer-open .atlas-legend {left:calc(var(--desktop-gutter) + 272px)!important;max-width:calc(100vw - var(--desktop-gutter)*2 - 296px)}
+.desktop-experience .ritual-footer .primary {min-height:40px;padding:10px 20px;box-shadow:0 4px 24px #d1af7c17}
+.desktop-experience .ritual-heading h2 {color:#eee2ce}
+.desktop-experience .ritual-status {color:#d8c5a6}
+.desktop-experience .modal {animation:none;background:linear-gradient(135deg,#414354a8,#202838ed)}
+.desktop-experience .birth-editor-modal>.toolbar {background:#1c2331f7}
+.desktop-experience .desktop-birth-editor {
+  height:min(700px,calc(100dvh - 64px));display:flex;flex-direction:column;overflow:hidden;
+}
+.desktop-birth-editor>h3 {flex:none;margin:0 0 8px}
+.desktop-birth-editor>p {flex:none;margin:0 0 12px}
+.editor-steps {display:flex;gap:8px;flex:none;margin:0 0 16px}
+.editor-steps button {flex:1;min-height:36px;border-radius:8px;padding:8px;font-size:12px;color:#abb0c0}
+.editor-steps button[aria-selected=true] {color:#ead2ab;background:#ceb78e1c}
+.desktop-birth-editor #birth-editor {flex:1;min-height:0;display:flex;flex-direction:column}
+.editor-stage {min-height:0;flex:1;overflow:hidden}
+.editor-stage>section {height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 8px 8px 0}
+.desktop-experience .editor-stage .editor-section {margin:0 0 16px}
+.desktop-experience .editor-stage .editor-section-title {display:none}
+.desktop-experience .editor-stage .fields {margin:4px 0 16px;gap:16px}
+.desktop-experience .desktop-birth-editor>.toolbar {position:static;flex:none;bottom:auto;margin:16px 0 0;padding:12px 0 0;background:none;gap:12px}
+.desktop-experience .desktop-birth-editor #birth-feedback {flex:none;font-size:13px;color:#f0c1c4;margin:8px 0 0}
+.ritual-journey {display:none;margin:0;padding:0;list-style:none}
+.ritual-immersive .ritual-journey {position:absolute;right:160px;top:calc(var(--desktop-workspace-top) + 8px);display:flex;gap:24px;pointer-events:none}
+.ritual-journey li {display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;color:#868c9c}
+.ritual-journey li:not(:last-child)::after {content:'';position:absolute;top:13px;left:36px;width:24px;height:1px;background:#b9bdcc26}
+.ritual-journey li>span {display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#b6bbc40d;font-size:11px}
+.ritual-journey li>b {font-size:11px;font-weight:400}
+.ritual-journey li[aria-current=step] {color:#ebd0a4}
+.ritual-journey li[aria-current=step]>span {background:#c8ae7d30}
+.ritual-journey li[data-complete=true]>span {color:#c4baa9}
+@media (hover:hover) and (pointer:fine) {
+  .desktop-experience .module-option,.desktop-experience .record-row {transition:background 140ms,color 140ms}
+  .desktop-experience .settings-stage .setting-block,
+  .desktop-experience .input-step-body,.desktop-experience .natal-reading,
+  .desktop-experience .natal-selection,.desktop-experience .natal-stage>section {scrollbar-color:transparent transparent}
+  .desktop-experience .settings-stage .setting-block:hover,
+  .desktop-experience .input-step-body:hover,.desktop-experience .natal-reading:hover,
+  .desktop-experience .natal-selection:hover,.desktop-experience .natal-stage>section:hover,
+  .desktop-experience .settings-stage .setting-block:focus-within,
+  .desktop-experience .input-step-body:focus-within {scrollbar-color:#7d81974d transparent}
+}
+@media (max-height:760px) {
+  .desktop-experience .page-shell {padding:20px 24px}
+  .desktop-experience .page-heading {margin-bottom:12px}
+  .desktop-experience .page-shell>p.subtle {margin-bottom:12px}
+  .desktop-experience .module-option {padding:12px 16px}
+  .desktop-experience .module-option strong {font-size:19px}
+  .desktop-experience .module-option small {display:none}
+  .desktop-experience .settings-rail button {padding-block:10px;min-height:40px}
+  .desktop-experience .settings-stage .setting-block h3 {font-size:17px;margin-bottom:8px}
+  .desktop-experience .settings-stage .fields {gap:8px;margin:10px 0}
+  .desktop-experience .settings-stage label {font-size:12px}
+  .desktop-experience .settings-stage input {min-height:36px;padding-block:8px}
+  .desktop-experience .settings-stage label>input {margin-top:6px}
+  .desktop-experience .settings-advanced {margin:0 0 8px}
+  .desktop-experience .settings-advanced>summary {padding:4px 0}
+  .desktop-experience #ai-settings>.toolbar {padding:8px 0}
+  .desktop-experience #ai-settings>.toolbar>.primary {padding:9px 16px;min-height:36px}
+  .desktop-experience .settings-stage p.subtle {font-size:12px;line-height:1.6;margin-bottom:12px}
+  .desktop-experience .result-header,body.desktop-experience.natal-immersive .result-header {padding:12px 20px;min-height:52px}
+  .desktop-experience .result-header .section-kicker,.desktop-experience .result-meta {display:none}
+  .desktop-experience .result-header h2 {font-size:17px}
+  .desktop-experience .result-tabs,body.desktop-experience.natal-immersive .result-tabs {padding-inline:20px;gap:20px;min-height:36px}
+  .desktop-experience .result-tabs button {min-height:36px;font-size:12px;padding-block:8px}
+  .desktop-experience .result-body,body.desktop-experience.natal-immersive .natal-layout .result-body {padding:12px 20px 16px}
+  .desktop-experience .natal-intro {margin-bottom:8px}
+  .desktop-experience .natal-intro>p {display:none}
+  .desktop-experience .natal-intro h2,body.desktop-experience.natal-immersive .natal-intro h2 {font-size:22px;margin:0}
+  .desktop-experience .natal-guide,body.desktop-experience.natal-immersive .natal-guide {margin-bottom:8px}
+  .desktop-experience .natal-guide button {font-size:11px;padding:6px 10px;min-height:28px}
+  .desktop-experience .natal-hero,body.desktop-experience.natal-immersive .natal-hero {gap:24px}
+  .desktop-experience .natal-reading {gap:6px;padding-top:0}
+  body.desktop-experience.natal-immersive .natal-big-three>button,.desktop-experience .natal-big-three>button {min-height:48px;padding:4px 8px;gap:12px}
+  .desktop-experience .natal-big-three b {font-size:19px}
+  .desktop-experience .natal-big-three small {display:none}
+  .desktop-experience .natal-big-three p {font-size:10px}
+  .desktop-experience .natal-big-three button>span {font-size:25px;width:32px}
+  .desktop-experience .natal-selection {padding:10px 12px;min-height:80px;margin-top:4px}
+  .desktop-experience .natal-selection h4 {font-size:17px;margin:3px 0}
+  .desktop-experience .natal-selection p {font-size:11px;line-height:1.6}
+  .desktop-experience .natal-reading-well .natal-selection>small,.desktop-experience .natal-reading-well .natal-selection>p {display:none}
+  .desktop-experience .natal-palace {padding:6px}
+  .desktop-experience .palace-caption {font-size:8px}
+  .desktop-experience .natal-palace h4 {font-size:12px;margin:2px 0}
+  .desktop-experience .palace-stars {font-size:10px}
+  .desktop-experience .palace-age {display:none}
+  .desktop-experience .natal-palace-center>p {font-size:10px;line-height:1.6}
+  .desktop-experience .natal-palace-center>h3 {font-size:17px;margin:4px 0}
+  .desktop-experience .natal-palace-center>small {font-size:9px}
+  .desktop-experience .natal-palace-center .palace-constellation {display:none}
+}
+/* Window zoom keeps the scene bounded. Compact tools can scroll locally. */
+@media (max-width:1050px) {
+  .desktop-experience .settings-disclosure {grid-template-columns:150px minmax(0,1fr);gap:24px}
+  .desktop-experience .settings-rail button {font-size:13px;padding-inline:12px;gap:8px}
+  .desktop-experience .record-row {grid-template-columns:84px minmax(0,1fr) 130px 40px;gap:12px;padding-inline:12px}
+  .desktop-experience .module-option {gap:4px 12px}
+  .desktop-experience .natal-hero,body.desktop-experience.natal-immersive .natal-hero {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-height:680px) {
+  .desktop-experience .input-panel {padding:16px}
+  .desktop-experience .input-heading>h2 {font-size:22px;margin-bottom:12px}
+  .desktop-experience .input-heading .back-link {min-height:24px;margin-bottom:4px}
+  .desktop-experience .input-steps {margin-bottom:8px}
+  .desktop-experience .input-notes {margin-top:4px}
+  .desktop-experience .input-step .birth-picker {padding:8px}
+  .desktop-experience .input-step.fields {padding-bottom:8px}
+  .desktop-experience .input-step textarea {min-height:88px;font-size:14px}
+  .desktop-experience .natal-reading-label {display:none}
+  body.desktop-experience .natal-reading>h3 {font-size:20px;line-height:1.4;margin:0}
+  body.desktop-experience .natal-reading h3 em {font-size:24px}
+  body.desktop-experience .natal-reading .natal-facts {margin:4px 0;gap:8px}
+  .desktop-experience .natal-reading .natal-fact>b {font-size:14px;margin:2px 0;line-height:1.5}
+  .desktop-experience .natal-reading .natal-fact>small {font-size:10px;line-height:1.5}
+  .desktop-experience .natal-reading-well {min-height:64px}
+  .desktop-experience .natal-reading-well .natal-selection {padding:8px 12px}
+  .desktop-experience .natal-reading-well .natal-selection h4 {font-size:15px;line-height:1.4;margin:0}
+  .desktop-experience .natal-expand-reading {min-height:24px;font-size:10px}
+  body.desktop-experience.natal-immersive .natal-big-three>button,.desktop-experience .natal-big-three>button {min-height:36px;padding:4px 8px}
+  .desktop-experience .natal-big-three small {display:inline;font-size:10px}
+  .desktop-experience .natal-big-three button>span {font-size:24px;line-height:1;height:24px}
+  .desktop-experience .natal-big-three p {display:none}
+  .desktop-experience .natal-palace {padding:4px}
+  .desktop-experience .natal-palace .palace-caption {display:none}
+  .desktop-experience .natal-palace h4 {line-height:1.3;margin:2px 0}
+  .desktop-experience .palace-stars {line-height:1.3}
+  .desktop-experience .natal-rashi>button {padding:4px}
+  .desktop-experience .natal-rashi>button>small {font-size:9px;line-height:1.3}
+  .desktop-experience .natal-rashi>button>small em,.desktop-experience .rashi-asc {display:none}
+  .desktop-experience .natal-rashi>button>div {font-size:10px;line-height:1.3;margin-top:4px}
+  .desktop-experience .settings-stage .fields {gap:6px;margin:8px 0}
+  .desktop-experience .settings-stage input {min-height:32px;padding-block:6px}
+  .desktop-experience .settings-stage label {font-size:11px}
+  .desktop-experience .settings-stage label>input {margin-top:4px}
+  .desktop-experience .settings-stage p.subtle {font-size:11px;line-height:1.5;margin-bottom:8px}
+  .desktop-experience #ai-settings>.toolbar {padding-block:4px}
+  .desktop-experience #ai-settings>.toolbar>.primary {min-height:32px;font-size:12px;padding:8px 14px}
+}
+@media (max-width:900px) {
+  .desktop-experience .page-shell {padding:20px}
+  .desktop-experience .space-layout {height:100%;min-height:0;grid-template-columns:280px minmax(0,1fr)}
+  .desktop-experience .input-panel {height:100%;max-height:100%}
+  .desktop-experience .result-panel {height:100%;max-height:100%}
+  .desktop-experience .settings-disclosure {grid-template-columns:132px minmax(0,1fr);gap:16px}
+  .desktop-experience .settings-rail button>span {display:none}
+  .desktop-experience .result-header>.toolbar {gap:4px}
+  .desktop-experience .result-header .secondary {font-size:10px;padding:6px 8px}
+  .desktop-experience .natal-intro h2,body.desktop-experience.natal-immersive .natal-intro h2 {font-size:20px;letter-spacing:1px}
+  .desktop-experience .natal-guide button {padding-inline:6px;font-size:10px}
+  .desktop-experience .natal-guide button small {display:none}
+  .desktop-experience .natal-core-with-context {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .desktop-experience *, .desktop-experience *::before, .desktop-experience *::after {
+    scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "current desktop source via real local backend",
+  "viewport": {
+    "width": 1440,
+    "height": 940
+  },
+  "data": "fictional isolated demonstration data",
+  "screens": [
+    "01-home",
+    "02-astrology",
+    "03-tarot",
+    "04-birthday-atlas",
+    "05-records",
+    "06-settings"
+  ]
+}

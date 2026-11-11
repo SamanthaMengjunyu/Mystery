@@ -11,7 +11,7 @@ ROOT_FILES = (
 )
 FOLDERS = ("desktop", "mystery", "scripts", "tests", "examples", "docs", "licenses")
 EXTENSIONS = {".py", ".js", ".mjs", ".cjs", ".json", ".html", ".css", ".md", ".yml",
-              ".txt", ".svg", ".png", ".jpg", ".ico", ".icns", ".iss", ".spec", ".plist"}
+              ".txt", ".png", ".jpg", ".ico", ".icns", ".iss", ".spec", ".plist"}
 
 
 def source_files(root):

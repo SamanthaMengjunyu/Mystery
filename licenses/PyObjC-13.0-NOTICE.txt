@@ -1,0 +1,5 @@
+PyObjC 13.0 — macOS Python/Objective-C bridge
+Source: https://pypi.org/project/pyobjc-core/13.0/#files
+License extracted from pyobjc_core-13.0/License.txt in the official source distribution.
+Source archive SHA-256: ffe154462d14aa4852f424e9116f17b5f8d44f78fc0f6c4727e721a5fa7177da
+The source archive hash was verified against PyPI metadata before extraction.

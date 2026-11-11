@@ -1,2 +1,2 @@
 """Mystery desktop application."""
-VERSION = "0.11.1"
+VERSION = "12.0"

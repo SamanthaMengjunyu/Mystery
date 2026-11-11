@@ -32,6 +32,8 @@ GeoNames 数据提取了名称、别名、经纬度、人口与时区；中文�
 
 ## 上游链接
 
+- Android 功能图标：Lucide `0.468.0`，固定提交 `f12b0de177fbc2a6795e99be065887e72b237123`。23 份上游 SVG、SHA-256 清单和完整许可位于 `Android/mobile/icon-assets/`，并打入 APK。Lucide 使用 ISC，部分继承 Feather 的素材包含 MIT 声明，详见该目录 `LICENSE.txt`。[上游](https://github.com/lucide-icons/lucide)、[许可](https://lucide.dev/license)。
+
 - [pyswisseph 项目及许可证](https://pypi.org/project/pyswisseph/)
 - [Swiss Ephemeris](https://www.astro.com/swisseph/)
 - [iztro](https://github.com/SylarLong/iztro)
@@ -41,3 +43,7 @@ GeoNames 数据提取了名称、别名、经纬度、人口与时区；中文�
 - [Natural Earth 使用条款](https://www.naturalearthdata.com/about/terms-of-use/)
 - [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder)
 - [韦特扫描来源](https://github.com/metabismuth/tarot-json)
+
+## macOS 原生桥接
+
+PyObjC 13.0（MIT）用于 macOS 原生窗口桥接。许可证与源码来源记录见 `licenses/PyObjC-13.0-LICENSE.txt` 和 `licenses/PyObjC-13.0-NOTICE.txt`。

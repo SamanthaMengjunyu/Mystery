@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "version": "0.11.5",
+  "exe_sha256": "e20a9e63d58676a4fea88977c1f2afd4d7ff768d20649729ed10f47e7cd130e9",
+  "all_web_assets_match": 145,
+  "source_files_match": 463,
+  "pe_checksum_verified": true
+}

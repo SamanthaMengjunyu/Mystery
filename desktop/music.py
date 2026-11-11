@@ -5,7 +5,6 @@ import math
 import os
 from pathlib import Path
 import secrets
-import stat
 import threading
 
 AUDIO_TYPES={'.mp3':'audio/mpeg','.wav':'audio/wav','.flac':'audio/flac','.ogg':'audio/ogg','.oga':'audio/ogg','.opus':'audio/ogg','.m4a':'audio/mp4','.aac':'audio/aac','.wma':'audio/x-ms-wma','.aif':'audio/aiff','.aiff':'audio/aiff','.mp4':'audio/mp4','.webm':'audio/webm'}
@@ -41,7 +40,7 @@ class MusicLibrary:
         if not recursive:
             yield from root.iterdir();return
         for current,directories,files in os.walk(root,followlinks=False):
-            directories[:]=[name for name in directories if not (Path(current)/name).is_symlink() and not (getattr((Path(current)/name).lstat(), 'st_file_attributes', 0) & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0)) and (Path(current)/name).resolve().is_relative_to(root)]
+            directories[:]=[name for name in directories if not (Path(current)/name).is_symlink() and not (Path(current)/name).is_junction() and (Path(current)/name).resolve().is_relative_to(root)]
             for name in files:yield Path(current)/name
 
     def save(self,p):

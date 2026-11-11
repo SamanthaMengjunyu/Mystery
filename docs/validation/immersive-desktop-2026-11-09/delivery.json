@@ -1,0 +1,28 @@
+{
+  "status": "unreleased-source-update",
+  "validation": {
+    "offlinePython": 134,
+    "immersiveGroups": 11,
+    "layoutMeasurements": 312,
+    "uiGroups": 7,
+    "ritualGroups": 5,
+    "pageErrors": []
+  },
+  "sources": {
+    "desktop/web/index.html": "cad97edea93b0efcdc3392ec5116bd9d2a05810ac1887d87028a2326bc19c91f",
+    "desktop/web/app.js": "43459d594a35de7c1356e3fbbfa2a9e7f9e49a1c614507fea5ed6313bc9087e0",
+    "desktop/web/desktop-experience.js": "7a7f6371e9bd04208606d7339f110209b06487aed4a77f0192617dc01c0d9081",
+    "desktop/web/desktop-experience.css": "a9ce05e0c7c9ab362e09f50d9bd53f44936438aacfe42132afe11e7e63317a19",
+    "desktop/web/natal-charts.js": "aab25ca5cadbc08cbe59027c77535dfe9dc65618758df461f91ed2a6bbb228b2",
+    "desktop/web/transitions.js": "06174aa94b1dac4d4b164da774c708da49ba2ebb34cf5c6aed10c5de4045bdf3"
+  },
+  "screenshots": [
+    "docs/validation/immersive-desktop-2026-11-09/showcase/01-home.png",
+    "docs/validation/immersive-desktop-2026-11-09/showcase/02-astrology.png",
+    "docs/validation/immersive-desktop-2026-11-09/showcase/03-tarot.png",
+    "docs/validation/immersive-desktop-2026-11-09/showcase/04-birthday-atlas.png",
+    "docs/validation/immersive-desktop-2026-11-09/showcase/05-records.png",
+    "docs/validation/immersive-desktop-2026-11-09/showcase/06-settings.png",
+    "docs/validation/immersive-desktop-2026-11-09/showcase/07-tarot-picking.png"
+  ]
+}

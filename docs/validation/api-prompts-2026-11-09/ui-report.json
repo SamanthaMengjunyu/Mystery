@@ -1,0 +1,75 @@
+{
+  "modules": [
+    {
+      "module": "bazi",
+      "initial": true,
+      "followup": true,
+      "clipboard": true,
+      "refs": true,
+      "history": true
+    },
+    {
+      "module": "astro",
+      "initial": true,
+      "followup": true,
+      "clipboard": true,
+      "refs": true,
+      "history": true
+    },
+    {
+      "module": "ziwei",
+      "initial": true,
+      "followup": true,
+      "clipboard": true,
+      "refs": true,
+      "history": true
+    },
+    {
+      "module": "jyotish",
+      "initial": true,
+      "followup": true,
+      "clipboard": true,
+      "refs": true,
+      "history": true
+    },
+    {
+      "module": "liuyao",
+      "initial": true,
+      "followup": true,
+      "clipboard": true,
+      "refs": true,
+      "history": true
+    },
+    {
+      "module": "meihua",
+      "initial": true,
+      "followup": true,
+      "clipboard": true,
+      "refs": true,
+      "history": true
+    },
+    {
+      "module": "tarot",
+      "initial": true,
+      "followup": true,
+      "clipboard": true,
+      "refs": true,
+      "history": true
+    },
+    {
+      "module": "lenormand",
+      "initial": true,
+      "followup": true,
+      "clipboard": true,
+      "refs": true,
+      "history": true
+    }
+  ],
+  "checks": [
+    "TXT file matches copied complete prompt",
+    "permission denial selects all text; modal fits 800/1000/1440 widths",
+    "settings model list, real chat/stream probe, failure feedback, key not persisted"
+  ],
+  "errors": [],
+  "ok": true
+}

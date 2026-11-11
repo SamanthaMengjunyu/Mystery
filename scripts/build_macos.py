@@ -9,7 +9,6 @@ import platform
 from runpy import run_path
 import shutil
 import subprocess
-import struct
 import sys
 import zipfile
 import urllib.request
@@ -22,13 +21,23 @@ SWISS_URL = 'https://files.pythonhosted.org/packages/66/a6/db70d67a00dda42ebd033
 SWISS_HASH = 'c54c305e83dbd5d2b71e58d8a69d8ee41de24c4d3328ce09e2af860a3537624d'
 
 
+def is_license_document(path):
+    """Accept notice documents, never similarly named binaries or debug data."""
+    path = Path(path)
+    name = path.name.lower()
+    words = ('license', 'licence', 'copying', 'notice', 'copyright')
+    named = any(name == word or name.startswith((word + '.', word + '-', word + '_'))
+                for word in words)
+    return named and path.suffix.lower() in {'', '.txt', '.md', '.rst', '.html', '.htm',
+                                             '.apache', '.bsd', '.lesser'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--node', type=Path, default=Path(shutil.which('node') or 'node'))
     parser.add_argument('--node-license', type=Path, required=True, help='LICENSE from the exact Node distribution being bundled')
     parser.add_argument('--python-license', type=Path, required=True, help='License of the Python distribution being bundled')
     parser.add_argument('--bundle-id', required=True, help='Stable reverse-domain identifier controlled by the publisher')
-    parser.add_argument('--format', choices=('dmg', 'pkg'), default='dmg', help='Installer format')
     parser.add_argument('--identity', help='Developer ID Application identity; omitted means ad-hoc development build')
     parser.add_argument('--swiss-source', type=Path, help='Use the supplied verified source tarball instead of downloading it')
     args = parser.parse_args()
@@ -52,6 +61,8 @@ def main():
     shutil.copy2(node, work / 'runtime/node')
     (work / 'runtime/node').chmod(0o755)
     notices = work / 'licenses'
+    if notices.exists():
+        shutil.rmtree(notices)
     shutil.copytree(ROOT / 'licenses', notices, dirs_exist_ok=True)
     shutil.copy2(ROOT / 'LICENSE', notices / 'Mystery-LICENSE.txt')
     shutil.copy2(ROOT / 'COPYRIGHT', notices / 'Mystery-COPYRIGHT.txt')
@@ -60,7 +71,7 @@ def main():
     # Include every installed distribution's notices, including platform PyObjC dependencies.
     for dist in importlib.metadata.distributions():
         for file in dist.files or []:
-            if any(word in file.name.lower() for word in ('license', 'copying', 'notice')):
+            if is_license_document(file):
                 source = dist.locate_file(file)
                 if source.is_file():
                     name = dist.metadata['Name'] + '-' + str(file).replace('/', '_').replace('\\', '_')
@@ -84,16 +95,7 @@ def main():
             subprocess.run(['sips', '-z', str(size * scale), str(size * scale),
                             str(ROOT / 'desktop/web/assets/mystery-logo.png'), '--out',
                             str(iconset / f'icon_{size}x{size}{suffix}.png')], check=True, capture_output=True)
-    # PNG-backed ICNS avoids iconutil failures on some macOS installations.
-    chunks = []
-    for kind, name in ((b'icp4', 'icon_16x16.png'), (b'icp5', 'icon_32x32.png'),
-                       (b'icp6', 'icon_32x32@2x.png'), (b'ic07', 'icon_128x128.png'),
-                       (b'ic08', 'icon_256x256.png'), (b'ic09', 'icon_512x512.png'),
-                       (b'ic10', 'icon_512x512@2x.png')):
-        png = (iconset / name).read_bytes()
-        chunks.append(kind + struct.pack('>I', len(png) + 8) + png)
-    payload = b''.join(chunks)
-    (work / 'Mystery.icns').write_bytes(b'icns' + struct.pack('>I', len(payload) + 8) + payload)
+    subprocess.run(['iconutil', '-c', 'icns', str(iconset), '-o', str(work / 'Mystery.icns')], check=True)
     env = dict(os.environ, MYSTERY_MAC_ARCH=arch, MYSTERY_BUNDLE_ID=args.bundle_id,
                MYSTERY_CODESIGN_IDENTITY=args.identity or '')
     subprocess.run([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean',
@@ -107,24 +109,19 @@ def main():
     report = json.loads(report_path.read_text(encoding='utf-8'))
     if not report or not all(item.get('ok') is True for item in report.values()):
         raise SystemExit(f'Frozen algorithm self-test failed; inspect {report_path}')
-    if args.format == 'pkg':
-        dmg = out / f'Mystery-{VERSION}-macos-{arch}.pkg'
-        subprocess.run(['pkgbuild', '--component', str(app), '--install-location',
-                        '/Applications', '--identifier', args.bundle_id, '--version',
-                        VERSION, str(dmg)], check=True)
-    else:
-        # A fresh staging directory avoids including obsolete files from earlier builds.
-        import tempfile
-        with tempfile.TemporaryDirectory(prefix='dmg-', dir=work) as temp:
-            stage = Path(temp)
-            shutil.copytree(app, stage / 'Mystery.app', symlinks=True)
-            (stage / 'Applications').symlink_to('/Applications')
-            shutil.copytree(work / 'licenses', stage / 'licenses')
-            shutil.copytree(work / 'sources', stage / 'sources')
-            shutil.copy2(ROOT / 'docs/MACOS_BUILD.md', stage / 'Mac使用与构建说明.md')
-            dmg = out / f'Mystery-{VERSION}-macos-{arch}.dmg'
-            subprocess.run(['hdiutil', 'create', '-volname', f'Mystery {VERSION}', '-srcfolder',
-                            str(stage), '-ov', '-format', 'UDZO', str(dmg)], check=True)
+    # A fresh staging directory avoids including obsolete files from earlier builds.
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='dmg-', dir=work) as temp:
+        stage = Path(temp)
+        shutil.copytree(app, stage / 'Mystery.app', symlinks=True)
+        subprocess.run(['codesign', '--verify', '--deep', '--strict', str(stage / 'Mystery.app')], check=True)
+        (stage / 'Applications').symlink_to('/Applications')
+        shutil.copytree(work / 'licenses', stage / 'licenses')
+        shutil.copytree(work / 'sources', stage / 'sources')
+        shutil.copy2(ROOT / 'docs/MACOS_BUILD.md', stage / 'Mac使用与构建说明.md')
+        dmg = out / f'Mystery-{VERSION}-macos-{arch}.dmg'
+        subprocess.run(['hdiutil', 'create', '-volname', f'Mystery {VERSION}', '-srcfolder',
+                        str(stage), '-ov', '-format', 'UDZO', str(dmg)], check=True)
     manifest = {'version': VERSION, 'platform': 'macOS', 'architecture': arch,
                 'python': sys.version, 'node': subprocess.check_output([str(node), '--version'], text=True).strip(),
                 'bundle_id': args.bundle_id, 'signing': 'Developer ID' if args.identity else 'ad-hoc development',
